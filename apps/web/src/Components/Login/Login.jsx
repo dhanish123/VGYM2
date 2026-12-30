@@ -8,6 +8,7 @@ import {
   selectIsAuthenticated,
   selectUserError,
   selectUserLoading,
+  selectCurrentUser,
   clearUserError
 } from "../../store/slices/userSlice";
 import { trackEvent } from "../../utils/analytics";
@@ -22,6 +23,7 @@ const Login = () => {
   const isAuthenticated = useSelector(selectIsAuthenticated);
   const loading = useSelector(selectUserLoading);
   const error = useSelector(selectUserError);
+  const currentUser = useSelector(selectCurrentUser);
 
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
@@ -36,10 +38,11 @@ const Login = () => {
 
   useEffect(() => {
     dispatch(clearUserError());
-    if (isAuthenticated) {
-      navigate("/", { replace: true });
+    if (isAuthenticated && currentUser) {
+      const redirectPath = currentUser.role === 'ADMIN' ? '/admin' : '/';
+      navigate(redirectPath, { replace: true });
     }
-  }, [dispatch, isAuthenticated, navigate]);
+  }, [dispatch, isAuthenticated, currentUser, navigate]);
 
   const handleSubmit = useCallback(
     async (e) => {
@@ -48,10 +51,16 @@ const Login = () => {
       if (!formIsValid) return;
 
       try {
-        await dispatch(loginUser({ email, password, remember })).unwrap();
+        const result = await dispatch(loginUser({ email, password, remember })).unwrap();
         trackEvent("login", { method: "email" });
         toast.success("Welcome back!", { autoClose: 1500 });
-        navigate("/", { replace: true });
+        
+        // Check role and redirect immediately
+        if (result.user.role === 'ADMIN') {
+          navigate("/admin", { replace: true });
+        } else {
+          navigate("/", { replace: true });
+        }
       } catch (err) {
         toast.error(err?.message || "Login failed");
       }

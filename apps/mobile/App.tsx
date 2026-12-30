@@ -29,7 +29,7 @@ import { Icon, IconName } from './src/components/Icon';
 import { mobileApi } from './src/api/client';
 import { COLORS } from './src/theme';
 
-type TabKey = 'home' | 'services' | 'bookings' | 'cart' | 'account';
+type TabKey = 'home' | 'services' | 'bookings' | 'cart' | 'account' | 'admin';
 type ActiveView = TabKey | 'coaches' | 'quiz' | 'file-upload';
 
 const MainShell: React.FC<{
@@ -39,7 +39,9 @@ const MainShell: React.FC<{
 }> = ({ user, onUserUpdated, onLogout }) => {
   const { totalCount } = useCart();
   const toast = useToast();
-  const [view, setView] = useState<ActiveView>('home');
+  
+  // Auto-navigate to admin dashboard for admin users
+  const [view, setView] = useState<ActiveView>(user.role === 'ADMIN' ? 'admin' : 'home');
   const [history, setHistory] = useState<ActiveView[]>([]);
   const [selectedService, setSelectedService] = useState<GymServiceDTO | null>(null);
   const [showAi, setShowAi] = useState(false);
@@ -116,6 +118,18 @@ const MainShell: React.FC<{
     }
 
     switch (view) {
+      case 'admin':
+        return (
+          <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', padding: 20 }}>
+            <Icon name="shield" size={48} color={COLORS.accent} />
+            <Text style={{ color: COLORS.white, fontSize: 20, fontWeight: '700', marginTop: 16 }}>
+              Admin Dashboard
+            </Text>
+            <Text style={{ color: COLORS.muted, fontSize: 14, marginTop: 8, textAlign: 'center' }}>
+              Admin management features coming soon
+            </Text>
+          </View>
+        );
       case 'home':
         return (
           <HomeScreen
@@ -170,20 +184,25 @@ const MainShell: React.FC<{
     }
   };
 
-  const drawerItems: Array<{ label: string; icon: IconName; action: () => void }> = [
-    { label: 'HOME', icon: 'home', action: () => goHomeSection('home') },
-    { label: 'ABOUT', icon: 'information-circle', action: () => goHomeSection('about') },
-    { label: 'FEATURES', icon: 'barbell', action: () => goHomeSection('features') },
-    { label: 'OFFER', icon: 'pricetag', action: () => goHomeSection('offer') },
-    { label: 'SERVICES', icon: 'fitness', action: () => navigateTo('services') },
-    { label: 'COACHES', icon: 'people', action: () => navigateTo('coaches') },
-    { label: 'BOOKING', icon: 'calendar', action: () => navigateTo('bookings') },
-    { label: 'FILE UPLOAD', icon: 'cloud-upload', action: () => navigateTo('file-upload') },
-    { label: 'FITNESS QUIZ', icon: 'trophy', action: () => navigateTo('quiz') },
-    { label: 'CONTACT', icon: 'mail', action: () => goHomeSection('contact') },
-    { label: `CART (${totalCount})`, icon: 'cart', action: () => navigateTo('cart') },
-    { label: 'ACCOUNT', icon: 'person', action: () => navigateTo('account') },
-  ];
+  const drawerItems: Array<{ label: string; icon: IconName; action: () => void }> = user.role === 'ADMIN'
+    ? [
+        { label: 'ADMIN', icon: 'shield', action: () => navigateTo('admin') },
+        { label: 'ACCOUNT', icon: 'person', action: () => navigateTo('account') },
+      ]
+    : [
+        { label: 'HOME', icon: 'home', action: () => goHomeSection('home') },
+        { label: 'ABOUT', icon: 'information-circle', action: () => goHomeSection('about') },
+        { label: 'FEATURES', icon: 'barbell', action: () => goHomeSection('features') },
+        { label: 'OFFER', icon: 'pricetag', action: () => goHomeSection('offer') },
+        { label: 'SERVICES', icon: 'fitness', action: () => navigateTo('services') },
+        { label: 'COACHES', icon: 'people', action: () => navigateTo('coaches') },
+        { label: 'BOOKING', icon: 'calendar', action: () => navigateTo('bookings') },
+        { label: 'FILE UPLOAD', icon: 'cloud-upload', action: () => navigateTo('file-upload') },
+        { label: 'FITNESS QUIZ', icon: 'trophy', action: () => navigateTo('quiz') },
+        { label: 'CONTACT', icon: 'mail', action: () => goHomeSection('contact') },
+        { label: `CART (${totalCount})`, icon: 'cart', action: () => navigateTo('cart') },
+        { label: 'ACCOUNT', icon: 'person', action: () => navigateTo('account') },
+      ];
 
   return (
     <View style={styles.shell}>
@@ -195,7 +214,10 @@ const MainShell: React.FC<{
 
         <View style={styles.topActions}>
           <Pressable onPress={() => navigateTo('cart')} style={styles.iconBtn}>
-            <Icon name="cart" size={20} color={COLORS.white} />
+            <View style={styles.cartWrapper}>
+              <Icon name="cart" size={20} color={COLORS.white} />
+              <Text style={styles.cartText}>CART</Text>
+            </View>
             {totalCount > 0 && (
               <View style={styles.topBadge}>
                 <Text style={styles.badgeText}>{totalCount}</Text>
@@ -236,7 +258,8 @@ const MainShell: React.FC<{
             </View>
 
             <Text style={styles.drawerUser}>
-              {user.firstName} {user.lastName} ({user.role})
+              {user.firstName} {user.lastName}
+              <Text style={styles.drawerRole}> ({user.role})</Text>
             </Text>
 
             <ScrollView style={{ flex: 1 }}>
@@ -304,7 +327,9 @@ const styles = StyleSheet.create({
   brandText: { color: COLORS.white, fontSize: 22, fontWeight: '800' },
   brandDot: { color: COLORS.accent, fontSize: 24, fontWeight: '800' },
   topActions: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  iconBtn: { padding: 4 },
+  iconBtn: { padding: 4, position: 'relative' },
+  cartWrapper: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  cartText: { color: COLORS.white, fontSize: 12, fontWeight: '700' },
   topBadge: {
     position: 'absolute',
     top: -4,
@@ -372,6 +397,7 @@ const styles = StyleSheet.create({
     marginBottom: 8,
   },
   drawerUser: { color: COLORS.muted, fontSize: 12, marginBottom: 18 },
+  drawerRole: { color: COLORS.accent, fontWeight: '700' },
   drawerItem: {
     flexDirection: 'row',
     alignItems: 'center',

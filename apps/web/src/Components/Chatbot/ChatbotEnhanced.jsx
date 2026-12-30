@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { FaComments, FaTimes, FaPaperPlane, FaUser, FaRobot, FaDumbbell, FaClock, FaUsers, FaMapMarkerAlt, FaCreditCard, FaCalendar, FaChalkboardTeacher, FaFire, FaBullseye, FaHeart, FaShieldAlt, FaStar, FaInfoCircle, FaBuilding, FaPhone, FaEdit, FaClipboard, FaVideo, FaWrench, FaCrown, FaRocket, FaFileAlt, FaDollarSign } from 'react-icons/fa';
+import { FaComments, FaTimes, FaPaperPlane, FaUser, FaRobot, FaDumbbell, FaClock, FaUsers, FaMapMarkerAlt, FaCreditCard, FaCalendar, FaChalkboardTeacher, FaFire, FaBullseye, FaHeart, FaShieldAlt, FaStar, FaInfoCircle, FaBuilding, FaPhone, FaEdit, FaClipboard, FaVideo, FaWrench, FaCrown, FaRocket, FaFileAlt, FaDollarSign, FaArrowLeft } from 'react-icons/fa';
 import { aiApi } from '../../api/aiApi';
 import './ChatbotEnhanced.scss';
 
@@ -35,7 +35,7 @@ const ChatbotEnhanced = () => {
       ]
     },
     membership: {
-      text: "We offer three membership tiers to fit your fitness journey:",
+      text: "We offer three flexible membership plans suited for all fitness levels. Choose the perfect plan for your journey:",
       richContent: {
         type: "cards",
         items: [
@@ -61,12 +61,12 @@ const ChatbotEnhanced = () => {
       },
       quickReplies: [
         { text: "Book a Tour", action: "tour", icon: <FaBuilding /> },
-        { text: "Start Free Trial", action: "trial", icon: <FaBullseye /> },
-        { text: "Contact Sales", action: "contact", icon: <FaPhone /> }
+        { text: "Start Free Trial", action: "trial", icon: <FaRocket /> },
+        { text: "Contact Sales", action: "contact_sales", icon: <FaPhone /> }
       ]
     },
     classes: {
-      text: "Here's our current class schedule:",
+      text: "Here's our current class schedule with expert trainers:",
       richContent: {
         type: "schedule",
         items: [
@@ -80,7 +80,7 @@ const ChatbotEnhanced = () => {
       quickReplies: [
         { text: "Book a Class", action: "book_class", icon: <FaEdit /> },
         { text: "View Full Schedule", action: "full_schedule", icon: <FaClipboard /> },
-        { text: "Class Descriptions", action: "class_info", icon: <FaInfoCircle /> }
+        { text: "Class Descriptions", action: "class_descriptions", icon: <FaInfoCircle /> }
       ]
     },
     equipment: {
@@ -169,7 +169,37 @@ const ChatbotEnhanced = () => {
         { text: "Class Schedule", action: "classes", icon: <FaCalendar /> },
         { text: "Contact Staff", action: "contact", icon: <FaPhone /> }
       ]
-    }
+    },
+    contact_sales: {
+      text: "Great! Our sales team is ready to help you find the perfect plan. 📞\n\nPhone: +1 (555) 123-4567\nEmail: sales@vgym.com\nAvailable: Mon-Fri 9AM-7PM",
+      quickReplies: [
+        { text: "Call Now", action: "call", icon: <FaPhone /> },
+        { text: "Back to Menu", action: "greeting", icon: <FaArrowLeft /> }
+      ]
+    },
+    book_class: {
+      text: "Perfect! To book a class, please:\n\n1. Choose your preferred class\n2. Select time slot (must have available spots)\n3. Confirm your booking\n\nYou'll receive a confirmation email and SMS reminder 1 hour before class.",
+      quickReplies: [
+        { text: "Available Classes", action: "classes", icon: <FaCalendar /> },
+        { text: "My Bookings", action: "my_bookings", icon: <FaClipboard /> },
+        { text: "Back to Menu", action: "greeting", icon: <FaArrowLeft /> }
+      ]
+    },
+    full_schedule: {
+      text: "📅 FULL WEEKLY SCHEDULE\n\n🔴 MONDAY - FRIDAY\n6:00 AM - Morning HIIT (Sarah)\n7:30 AM - Yoga Flow (Mike)\n9:00 AM - Strength Training (Alex)\n12:00 PM - Lunch Break Cardio (Emma)\n5:30 PM - Spinning (Carlos)\n7:00 PM - Zumba (Diego)\n\n🟢 SATURDAY\n8:00 AM - Full Body Workout\n10:00 AM - Advanced Yoga\n2:00 PM - Swimming Classes\n\n⚪ SUNDAY\n9:00 AM - Relaxation Yoga\n11:00 AM - Pilates",
+      quickReplies: [
+        { text: "Book a Class", action: "book_class", icon: <FaEdit /> },
+        { text: "Back to Menu", action: "greeting", icon: <FaArrowLeft /> }
+      ]
+    },
+    class_descriptions: {
+      text: "🏋️ CLASS DESCRIPTIONS\n\n💪 HIIT: High-intensity interval training for maximum calorie burn\n\n🧘 YOGA: Flexibility, balance, and mindfulness combined\n\n📈 STRENGTH: Build muscle with weights and resistance training\n\n🚴 SPINNING: Intense cardio on stationary bikes with great music\n\n💃 ZUMBA: Fun, dance-based fitness workout\n\n🏊 SWIMMING: Full-body low-impact aquatic exercise\n\n🧘‍♀️ PILATES: Core-strengthening and body conditioning",
+      quickReplies: [
+        { text: "Book a Class", action: "book_class", icon: <FaEdit /> },
+        { text: "View Schedule", action: "full_schedule", icon: <FaClipboard /> },
+        { text: "Back to Menu", action: "greeting", icon: <FaArrowLeft /> }
+      ]
+    },
   };
 
   const scrollToBottom = () => {
@@ -223,26 +253,92 @@ const ChatbotEnhanced = () => {
       timestamp: new Date()
     };
 
-    const historyPayload = messages.slice(-8).map((m) => ({
-      sender: m.sender === 'user' ? 'user' : 'bot',
-      text: m.text
-    }));
+    const historyPayload = messages
+      .filter(m => m.sender && m.text)
+      .slice(-8)
+      .map((m) => ({
+        sender: m.sender === 'user' ? 'user' : 'bot',
+        text: m.text || ''
+      }));
 
     setMessages(prev => [...prev, userMessage]);
     setInputMessage('');
     setIsTyping(true);
 
     try {
-      const aiRes = await aiApi.chat(messageText, historyPayload);
-      const botMessage = {
-        id: Date.now() + 1,
-        text: aiRes.reply,
-        sender: 'bot',
-        timestamp: new Date(),
-        quickReplies: aiRes.quickReplies
-      };
-      setMessages(prev => [...prev, botMessage]);
-    } catch {
+      // For specific actions, fetch real data
+      if (action === 'membership') {
+        try {
+          const trainers = await require('../../api/trainersApi').trainersApi.getAll();
+          const response = {
+            reply: `We offer flexible membership plans suited for all fitness levels. Our trainers (${trainers.length} certified professionals) are here to support your journey!`
+          };
+          const botMessage = {
+            id: Date.now() + 1,
+            text: response.reply,
+            sender: 'bot',
+            timestamp: new Date(),
+            richContent: botResponses.membership.richContent,
+            quickReplies: botResponses.membership.quickReplies
+          };
+          setMessages(prev => [...prev, botMessage]);
+        } catch (err) {
+          const botResponse = botResponses.membership;
+          const botMessage = {
+            id: Date.now() + 1,
+            text: botResponse.text,
+            sender: 'bot',
+            timestamp: new Date(),
+            richContent: botResponse.richContent,
+            quickReplies: botResponse.quickReplies
+          };
+          setMessages(prev => [...prev, botMessage]);
+        }
+      } else if (action === 'classes') {
+        try {
+          const bookingsData = await require('../../api/bookingsApi').bookingsApi.getAll?.() || [];
+          const response = {
+            reply: `Check out our diverse class schedule with expert instructors. We have ${bookingsData.length || 5}+ daily sessions!`
+          };
+          const botMessage = {
+            id: Date.now() + 1,
+            text: response.reply,
+            sender: 'bot',
+            timestamp: new Date(),
+            richContent: botResponses.classes.richContent,
+            quickReplies: botResponses.classes.quickReplies
+          };
+          setMessages(prev => [...prev, botMessage]);
+        } catch (err) {
+          const botResponse = botResponses.classes;
+          const botMessage = {
+            id: Date.now() + 1,
+            text: botResponse.text,
+            sender: 'bot',
+            timestamp: new Date(),
+            richContent: botResponse.richContent,
+            quickReplies: botResponse.quickReplies
+          };
+          setMessages(prev => [...prev, botMessage]);
+        }
+      } else {
+        // Try AI API for general chat
+        const aiRes = await aiApi.chat(messageText, historyPayload);
+        const botMessage = {
+          id: Date.now() + 1,
+          text: aiRes?.reply || 'I understood your message. How else can I help?',
+          sender: 'bot',
+          timestamp: new Date(),
+          quickReplies: [
+            { text: "More Info", action: "default", icon: <FaInfoCircle /> },
+            { text: "Back to Menu", action: "greeting", icon: <FaArrowLeft /> }
+          ]
+        };
+        setMessages(prev => [...prev, botMessage]);
+      }
+    } catch (error) {
+      console.error('AI Chat Error:', error);
+      // Fallback to predefined responses
       const botResponse = getBotResponse(messageText, action);
       const botMessage = {
         id: Date.now() + 1,
@@ -259,7 +355,28 @@ const ChatbotEnhanced = () => {
   };
 
   const handleQuickReply = (quickReply) => {
-    handleSendMessage(quickReply.text, quickReply.action);
+    // If action is "greeting" (Back to Menu), show initial menu
+    if (quickReply.action === 'greeting') {
+      setMessages(prev => [...prev, {
+        id: Date.now(),
+        text: quickReply.text,
+        sender: 'user',
+        timestamp: new Date()
+      }]);
+      
+      // Add greeting response with menu
+      setTimeout(() => {
+        setMessages(prev => [...prev, {
+          id: Date.now() + 1,
+          text: botResponses.greeting.text,
+          sender: 'bot',
+          timestamp: new Date(),
+          quickReplies: botResponses.greeting.quickReplies
+        }]);
+      }, 300);
+    } else {
+      handleSendMessage(quickReply.text, quickReply.action);
+    }
   };
 
   const handleKeyPress = (e) => {
@@ -349,6 +466,18 @@ const ChatbotEnhanced = () => {
                   </div>
                   <div className="availability">{trainer.availability}</div>
                 </div>
+              </div>
+            ))}
+          </div>
+        );
+
+      case 'contact':
+        return (
+          <div className="rich-content contact">
+            {content.items.map((item, index) => (
+              <div key={index} className="contact-item">
+                <div className="contact-label">{item.label}</div>
+                <div className="contact-value">{item.value}</div>
               </div>
             ))}
           </div>

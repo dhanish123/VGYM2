@@ -3,7 +3,7 @@ import Container from "react-bootstrap/Container";
 import Nav from "react-bootstrap/Nav";
 import Navbar from "react-bootstrap/Navbar";
 import { Link, useLocation, useNavigate } from "react-router-dom";
-import { FaBars, FaSignOutAlt, FaShoppingCart, FaUserCircle, FaShieldAlt } from "react-icons/fa";
+import { FaBars, FaShoppingCart, FaUserCircle, FaShieldAlt, FaHome, FaInfoCircle, FaLightbulb, FaTag, FaDumbbell, FaUsers, FaCalendarAlt, FaPhone } from "react-icons/fa";
 import { useDispatch, useSelector } from "react-redux";
 import { logoutUser, selectCurrentUser, selectIsAuthenticated } from "../../store/slices/userSlice";
 import { selectCartItemCount } from "../../store/slices/cartSlice";
@@ -203,89 +203,94 @@ const Navbarr = memo(() => {
             in={isOpen}
           >
             <Nav className="ml-auto navbar-nav">
-              <Link
-                to="/"
-                className={`a ${isNavItemActive('route', '/') ? 'active' : ''}`}
-                onClick={handleHomeClick}
-              >
-                HOME
-              </Link>
+              {/* Show menu items only if NOT admin, or not authenticated */}
+              {currentUser?.role !== 'ADMIN' && (
+                <>
+                  <Link
+                    to="/"
+                    className={`a ${isNavItemActive('route', '/') ? 'active' : ''}`}
+                    onClick={handleHomeClick}
+                  >
+                    <FaHome style={{ marginRight: 6 }} />
+                    HOME
+                  </Link>
 
-              <button
-                className={`a ${isNavItemActive('section', 'about') ? 'active' : ''}`}
-                onClick={() => handleScrollLinkClick('About')}
-              >
-                ABOUT
-              </button>
+                  <button
+                    className={`a ${isNavItemActive('section', 'about') ? 'active' : ''}`}
+                    onClick={() => handleScrollLinkClick('About')}
+                  >
+                    <FaInfoCircle style={{ marginRight: 6 }} />
+                    ABOUT
+                  </button>
 
-              <button
-                className={`a ${isNavItemActive('section', 'feature') ? 'active' : ''}`}
-                onClick={() => handleScrollLinkClick('feature')}
-              >
-                FEATURES
-              </button>
+                  <button
+                    className={`a ${isNavItemActive('section', 'feature') ? 'active' : ''}`}
+                    onClick={() => handleScrollLinkClick('feature')}
+                  >
+                    <FaLightbulb style={{ marginRight: 6 }} />
+                    FEATURES
+                  </button>
 
-              <button
-                className={`a ${isNavItemActive('section', 'offer') ? 'active' : ''}`}
-                onClick={() => handleScrollLinkClick('Offer')}
-              >
-                OFFER
-              </button>
+                  <button
+                    className={`a ${isNavItemActive('section', 'offer') ? 'active' : ''}`}
+                    onClick={() => handleScrollLinkClick('Offer')}
+                  >
+                    <FaTag style={{ marginRight: 6 }} />
+                    OFFER
+                  </button>
 
-              <Link
-                className={`a ${isNavItemActive('route', '/Services') ? 'active' : ''}`}
-                to="/Services"
-                onClick={handleNavClick}
-              >
-                SERVICES
-              </Link>
+                  <Link
+                    className={`a ${isNavItemActive('route', '/Services') ? 'active' : ''}`}
+                    to="/Services"
+                    onClick={handleNavClick}
+                  >
+                    <FaDumbbell style={{ marginRight: 6 }} />
+                    SERVICES
+                  </Link>
 
-              <Link
-                className={`a ${isNavItemActive('route', '/Coaches') ? 'active' : ''}`}
-                to="/Coaches"
-                onClick={handleNavClick}
-              >
-                COACHES
-              </Link>
+                  <Link
+                    className={`a ${isNavItemActive('route', '/Coaches') ? 'active' : ''}`}
+                    to="/Coaches"
+                    onClick={handleNavClick}
+                  >
+                    <FaUsers style={{ marginRight: 6 }} />
+                    COACHES
+                  </Link>
 
-              <button
-                className={`a ${isNavItemActive('section', 'advanced-features') ? 'active' : ''}`}
-                onClick={() => handleScrollLinkClick('advanced-features')}
-              >
-                BOOKING
-              </button>
+                  <button
+                    className={`a ${isNavItemActive('section', 'advanced-features') ? 'active' : ''}`}
+                    onClick={() => handleScrollLinkClick('advanced-features')}
+                  >
+                    <FaCalendarAlt style={{ marginRight: 6 }} />
+                    BOOKING
+                  </button>
 
-              <button
-                className={`a ${isNavItemActive('section', 'contact') ? 'active' : ''}`}
-                onClick={() => handleScrollLinkClick('Contact')}
-              >
-                CONTACT
-              </button>
+                  <button
+                    className={`a ${isNavItemActive('section', 'contact') ? 'active' : ''}`}
+                    onClick={() => handleScrollLinkClick('Contact')}
+                  >
+                    <FaPhone style={{ marginRight: 6 }} />
+                    CONTACT
+                  </button>
 
-              {}
-              <Link
-                className="a cart-icon-link"
-                to="/shopping-cart"
-                onClick={handleNavClick}
-              >
-                <div className="cart-icon-container">
-                  <FaShoppingCart className="cart-icon" />
-                  {cartItemCount > 0 && (
-                    <span className="cart-badge">{cartItemCount}</span>
-                  )}
-                </div>
-              </Link>
+                  <Link
+                    className={`a ${isNavItemActive('route', '/shopping-cart') ? 'active' : ''}`}
+                    to="/shopping-cart"
+                    onClick={handleNavClick}
+                  >
+                    <div className="cart-icon-container" style={{ display: 'inline-flex', alignItems: 'center', gap: '6px' }}>
+                      <FaShoppingCart className="cart-icon" />
+                      <span>CART</span>
+                      {cartItemCount > 0 && (
+                        <span className="cart-badge">{cartItemCount}</span>
+                      )}
+                    </div>
+                  </Link>
+                </>
+              )}
 
               {isAuthenticated ? (
                 <>
-                  <Link
-                    className={`a ${isNavItemActive('route', '/account') ? 'active' : ''}`}
-                    to="/account"
-                    onClick={handleNavClick}
-                  >
-                    <FaUserCircle style={{ marginRight: 6 }} />
-                    ACCOUNT
-                  </Link>
                   {currentUser?.role === 'ADMIN' && (
                     <Link
                       className={`a ${isNavItemActive('route', '/admin') ? 'active' : ''}`}
@@ -296,14 +301,14 @@ const Navbarr = memo(() => {
                       ADMIN
                     </Link>
                   )}
-                  <button
-                    className="a logout-btn"
-                    onClick={handleLogout}
-                    type="button"
+                  <Link
+                    className={`a ${isNavItemActive('route', '/account') ? 'active' : ''}`}
+                    to="/account"
+                    onClick={handleNavClick}
                   >
-                    <FaSignOutAlt />
-                    LOGOUT
-                  </button>
+                    <FaUserCircle style={{ marginRight: 6 }} />
+                    ACCOUNT
+                  </Link>
                 </>
               ) : (
                 <Link

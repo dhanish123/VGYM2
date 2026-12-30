@@ -1,7 +1,8 @@
 import React, { useEffect, useState } from 'react';
 import { Badge, Button, Card, Col, Container, Form, Row, Tab, Table, Tabs } from 'react-bootstrap';
-import { FaCalendarCheck, FaSave, FaShoppingBag, FaUserCircle } from 'react-icons/fa';
+import { FaCalendarCheck, FaSave, FaShoppingBag, FaUserCircle, FaSignOutAlt } from 'react-icons/fa';
 import { useDispatch, useSelector } from 'react-redux';
+import { useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import Navbarr from '../Navbar/Navbar';
 import bgBanner from '../../images/bg2.jpg';
@@ -9,10 +10,11 @@ import '../../styles/portal.scss';
 import { authApi } from '../../api/authApi';
 import { bookingsApi, BookingDTO } from '../../api/bookingsApi';
 import { paymentsApi, OrderDTO } from '../../api/paymentsApi';
-import { selectCurrentUser, updateUserProfile } from '../../store/slices/userSlice';
+import { selectCurrentUser, updateUserProfile, logoutUser } from '../../store/slices/userSlice';
 
 const AccountPage: React.FC = () => {
   const dispatch = useDispatch();
+  const navigate = useNavigate();
   const currentUser = useSelector(selectCurrentUser);
 
   const [bookings, setBookings] = useState<BookingDTO[]>([]);
@@ -55,6 +57,16 @@ const AccountPage: React.FC = () => {
     }
   };
 
+  const handleLogout = async () => {
+    try {
+      await dispatch(logoutUser()).unwrap();
+      toast.success('Logged out successfully!');
+      navigate('/login', { replace: true });
+    } catch (error) {
+      toast.error('Logout failed. Please try again.');
+    }
+  };
+
   return (
     <>
       <Navbarr />
@@ -73,6 +85,10 @@ const AccountPage: React.FC = () => {
                 Manage your profile, training sessions, and equipment orders
               </p>
             </div>
+            <Button variant="danger" onClick={handleLogout} className="d-inline-flex align-items-center gap-2">
+              <FaSignOutAlt />
+              <span>Logout</span>
+            </Button>
           </div>
           <Tabs defaultActiveKey="profile" className="mb-3" variant="pills">
             <Tab eventKey="profile" title={<span className="d-inline-flex align-items-center gap-2"><FaUserCircle /> Profile</span>}>

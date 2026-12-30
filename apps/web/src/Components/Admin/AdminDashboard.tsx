@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Badge, Button, Card, Col, Container, Form, Row, Tab, Table, Tabs } from 'react-bootstrap';
+import { Badge, Button, Card, Col, Container, Form, Row, Tab, Table, Tabs, Modal } from 'react-bootstrap';
 import {
   FaCalendarCheck,
   FaChalkboardTeacher,
@@ -9,6 +9,11 @@ import {
   FaShoppingBag,
   FaSyncAlt,
   FaUsers,
+  FaChartBar,
+  FaEdit,
+  FaTrash,
+  FaTimes,
+  FaCheck,
 } from 'react-icons/fa';
 import { toast } from 'react-toastify';
 import { BookingStatus, OrderStatus, TrainerDTO, UserDTO, UserRole } from '@vgym/shared';
@@ -28,6 +33,12 @@ const AdminDashboard: React.FC = () => {
   const [bookings, setBookings] = useState<BookingDTO[]>([]);
   const [orders, setOrders] = useState<AdminOrderRow[]>([]);
   const [loading, setLoading] = useState(true);
+
+  // Modal states
+  const [showServiceModal, setShowServiceModal] = useState(false);
+  const [showTrainerModal, setShowTrainerModal] = useState(false);
+  const [editingService, setEditingService] = useState<ServiceItem | null>(null);
+  const [editingTrainer, setEditingTrainer] = useState<TrainerDTO | null>(null);
 
   const [newService, setNewService] = useState({
     title: '',
@@ -105,17 +116,19 @@ const AdminDashboard: React.FC = () => {
       });
       setServices((prev) => [...prev, created]);
       setNewService({ title: '', category: 'Machines', price: '', stock: '10', description: '' });
-      toast.success('Service created');
+      setShowServiceModal(false);
+      toast.success('✅ Service created successfully');
     } catch (err) {
       toast.error((err as Error).message);
     }
   };
 
   const handleDeleteService = async (id: string) => {
+    if (!window.confirm('Delete this service?')) return;
     try {
       await servicesApi.remove(id);
       setServices((prev) => prev.filter((s) => s.id !== id));
-      toast.success('Service deactivated');
+      toast.success('✅ Service deleted');
     } catch (err) {
       toast.error((err as Error).message);
     }
@@ -132,7 +145,8 @@ const AdminDashboard: React.FC = () => {
       });
       setTrainers((prev) => [...prev, created]);
       setNewTrainer({ name: '', specialty: '', experienceYears: '3', hourlyRate: '70' });
-      toast.success('Trainer added');
+      setShowTrainerModal(false);
+      toast.success('✅ Trainer added successfully');
     } catch (err) {
       toast.error((err as Error).message);
     }
@@ -142,7 +156,7 @@ const AdminDashboard: React.FC = () => {
     try {
       await bookingsApi.updateStatus(id, status);
       setBookings((prev) => prev.map((b) => (b.id === id ? { ...b, status } : b)));
-      toast.success(`Booking marked ${status}`);
+      toast.success(`✅ Booking marked ${status}`);
     } catch (err) {
       toast.error((err as Error).message);
     }
@@ -152,7 +166,7 @@ const AdminDashboard: React.FC = () => {
     try {
       await adminApi.updateOrderStatus(id, status);
       setOrders((prev) => prev.map((o) => (o.id === id ? { ...o, status } : o)));
-      toast.success(`Order marked ${status}`);
+      toast.success(`✅ Order marked ${status}`);
     } catch (err) {
       toast.error((err as Error).message);
     }
@@ -267,52 +281,93 @@ const AdminDashboard: React.FC = () => {
             </Tab>
 
             <Tab eventKey="services" title={<span className="d-inline-flex align-items-center gap-2"><FaDumbbell /> Equipment & Services ({services.length})</span>}>
-              <Card bg="dark" border="secondary" className="mb-3">
-                <Card.Body>
+              <div className="d-flex justify-content-between align-items-center mb-3">
+                <h5>Manage Equipment & Services</h5>
+                <Button variant="danger" onClick={() => { setShowServiceModal(true); setEditingService(null); }} className="d-inline-flex align-items-center gap-2">
+                  <FaDumbbell /> Add Service
+                </Button>
+              </div>
+
+              <Modal show={showServiceModal} onHide={() => setShowServiceModal(false)} backdrop="static" centered>
+                <Modal.Header closeButton>
+                  <Modal.Title>{editingService ? 'Edit Service' : 'Add New Service'}</Modal.Title>
+                </Modal.Header>
+                <Modal.Body>
                   <Form onSubmit={handleCreateService}>
+                    <Form.Group className="mb-3">
+                      <Form.Label>Service Title</Form.Label>
+                      <Form.Control
+                        placeholder="e.g., Dumbbell Set"
+                        value={newService.title}
+                        onChange={(e) => setNewService({ ...newService, title: e.target.value })}
+                        required
+                      />
+                    </Form.Group>
+
+                    <Form.Group className="mb-3">
+                      <Form.Label>Category</Form.Label>
+                      <Form.Select
+                        value={newService.category}
+                        onChange={(e) => setNewService({ ...newService, category: e.target.value })}
+                      >
+                        <option>Machines</option>
+                        <option>Free Weights</option>
+                        <option>Accessories</option>
+                        <option>Cardio</option>
+                        <option>Benches</option>
+                      </Form.Select>
+                    </Form.Group>
+
                     <Row className="g-2">
-                      <Col md={3}>
-                        <Form.Control
-                          placeholder="Title"
-                          value={newService.title}
-                          onChange={(e) => setNewService({ ...newService, title: e.target.value })}
-                          required
-                        />
+                      <Col md={6}>
+                        <Form.Group className="mb-3">
+                          <Form.Label>Price (₹)</Form.Label>
+                          <Form.Control
+                            type="number"
+                            placeholder="2499"
+                            value={newService.price}
+                            onChange={(e) => setNewService({ ...newService, price: e.target.value })}
+                            required
+                          />
+                        </Form.Group>
                       </Col>
-                      <Col md={2}>
-                        <Form.Control
-                          placeholder="Category"
-                          value={newService.category}
-                          onChange={(e) => setNewService({ ...newService, category: e.target.value })}
-                          required
-                        />
-                      </Col>
-                      <Col md={2}>
-                        <Form.Control
-                          type="number"
-                          placeholder="Price"
-                          value={newService.price}
-                          onChange={(e) => setNewService({ ...newService, price: e.target.value })}
-                          required
-                        />
-                      </Col>
-                      <Col md={3}>
-                        <Form.Control
-                          placeholder="Description"
-                          value={newService.description}
-                          onChange={(e) => setNewService({ ...newService, description: e.target.value })}
-                          required
-                        />
-                      </Col>
-                      <Col md={2}>
-                        <Button type="submit" variant="danger" className="w-100">
-                          Add Service
-                        </Button>
+                      <Col md={6}>
+                        <Form.Group className="mb-3">
+                          <Form.Label>Stock</Form.Label>
+                          <Form.Control
+                            type="number"
+                            placeholder="10"
+                            value={newService.stock}
+                            onChange={(e) => setNewService({ ...newService, stock: e.target.value })}
+                            required
+                          />
+                        </Form.Group>
                       </Col>
                     </Row>
+
+                    <Form.Group className="mb-3">
+                      <Form.Label>Description</Form.Label>
+                      <Form.Control
+                        as="textarea"
+                        rows={3}
+                        placeholder="Enter service description..."
+                        value={newService.description}
+                        onChange={(e) => setNewService({ ...newService, description: e.target.value })}
+                        required
+                      />
+                    </Form.Group>
                   </Form>
-                </Card.Body>
-              </Card>
+                </Modal.Body>
+                <Modal.Footer>
+                  <Button variant="secondary" onClick={() => setShowServiceModal(false)}>
+                    Cancel
+                  </Button>
+                  <Button variant="danger" onClick={handleCreateService}>
+                    {editingService ? 'Update Service' : 'Create Service'}
+                  </Button>
+                </Modal.Footer>
+              </Modal>
+
               <Table responsive variant="dark" striped hover>
                 <thead>
                   <tr>
@@ -320,19 +375,22 @@ const AdminDashboard: React.FC = () => {
                     <th>Category</th>
                     <th>Price</th>
                     <th>Stock</th>
-                    <th>Action</th>
+                    <th>Actions</th>
                   </tr>
                 </thead>
                 <tbody>
                   {services.map((s) => (
                     <tr key={s.id}>
-                      <td>{s.title}</td>
-                      <td>{s.category}</td>
-                      <td>₹{s.price}</td>
-                      <td>{s.stock}</td>
+                      <td><strong>{s.title}</strong></td>
+                      <td><Badge bg="info">{s.category}</Badge></td>
+                      <td><strong>₹{s.price}</strong></td>
+                      <td>{s.stock > 5 ? <Badge bg="success">{s.stock}</Badge> : <Badge bg="warning">{s.stock}</Badge>}</td>
                       <td>
+                        <Button size="sm" variant="outline-warning" className="me-2">
+                          <FaEdit /> Edit
+                        </Button>
                         <Button size="sm" variant="outline-danger" onClick={() => handleDeleteService(s.id)}>
-                          Deactivate
+                          <FaTrash /> Delete
                         </Button>
                       </td>
                     </tr>
@@ -342,53 +400,77 @@ const AdminDashboard: React.FC = () => {
             </Tab>
 
             <Tab eventKey="trainers" title={<span className="d-inline-flex align-items-center gap-2"><FaChalkboardTeacher /> Trainers ({trainers.length})</span>}>
-              <Card bg="dark" border="secondary" className="mb-3">
-                <Card.Body>
+              <div className="d-flex justify-content-between align-items-center mb-3">
+                <h5>Manage Trainers</h5>
+                <Button variant="danger" onClick={() => { setShowTrainerModal(true); setEditingTrainer(null); }} className="d-inline-flex align-items-center gap-2">
+                  <FaChalkboardTeacher /> Add Trainer
+                </Button>
+              </div>
+
+              <Modal show={showTrainerModal} onHide={() => setShowTrainerModal(false)} backdrop="static" centered>
+                <Modal.Header closeButton>
+                  <Modal.Title>{editingTrainer ? 'Edit Trainer' : 'Add New Trainer'}</Modal.Title>
+                </Modal.Header>
+                <Modal.Body>
                   <Form onSubmit={handleCreateTrainer}>
+                    <Form.Group className="mb-3">
+                      <Form.Label>Trainer Name</Form.Label>
+                      <Form.Control
+                        placeholder="e.g., John Doe"
+                        value={newTrainer.name}
+                        onChange={(e) => setNewTrainer({ ...newTrainer, name: e.target.value })}
+                        required
+                      />
+                    </Form.Group>
+
+                    <Form.Group className="mb-3">
+                      <Form.Label>Specialty</Form.Label>
+                      <Form.Control
+                        placeholder="e.g., Strength Training, Cardio, Yoga"
+                        value={newTrainer.specialty}
+                        onChange={(e) => setNewTrainer({ ...newTrainer, specialty: e.target.value })}
+                        required
+                      />
+                    </Form.Group>
+
                     <Row className="g-2">
-                      <Col md={3}>
-                        <Form.Control
-                          placeholder="Trainer Name"
-                          value={newTrainer.name}
-                          onChange={(e) => setNewTrainer({ ...newTrainer, name: e.target.value })}
-                          required
-                        />
+                      <Col md={6}>
+                        <Form.Group className="mb-3">
+                          <Form.Label>Years of Experience</Form.Label>
+                          <Form.Control
+                            type="number"
+                            placeholder="3"
+                            value={newTrainer.experienceYears}
+                            onChange={(e) => setNewTrainer({ ...newTrainer, experienceYears: e.target.value })}
+                            required
+                          />
+                        </Form.Group>
                       </Col>
-                      <Col md={3}>
-                        <Form.Control
-                          placeholder="Specialty"
-                          value={newTrainer.specialty}
-                          onChange={(e) => setNewTrainer({ ...newTrainer, specialty: e.target.value })}
-                          required
-                        />
-                      </Col>
-                      <Col md={2}>
-                        <Form.Control
-                          type="number"
-                          placeholder="Years"
-                          value={newTrainer.experienceYears}
-                          onChange={(e) => setNewTrainer({ ...newTrainer, experienceYears: e.target.value })}
-                          required
-                        />
-                      </Col>
-                      <Col md={2}>
-                        <Form.Control
-                          type="number"
-                          placeholder="Hourly Rate"
-                          value={newTrainer.hourlyRate}
-                          onChange={(e) => setNewTrainer({ ...newTrainer, hourlyRate: e.target.value })}
-                          required
-                        />
-                      </Col>
-                      <Col md={2}>
-                        <Button type="submit" variant="danger" className="w-100">
-                          Add Trainer
-                        </Button>
+                      <Col md={6}>
+                        <Form.Group className="mb-3">
+                          <Form.Label>Hourly Rate (₹)</Form.Label>
+                          <Form.Control
+                            type="number"
+                            placeholder="70"
+                            value={newTrainer.hourlyRate}
+                            onChange={(e) => setNewTrainer({ ...newTrainer, hourlyRate: e.target.value })}
+                            required
+                          />
+                        </Form.Group>
                       </Col>
                     </Row>
                   </Form>
-                </Card.Body>
-              </Card>
+                </Modal.Body>
+                <Modal.Footer>
+                  <Button variant="secondary" onClick={() => setShowTrainerModal(false)}>
+                    Cancel
+                  </Button>
+                  <Button variant="danger" onClick={handleCreateTrainer}>
+                    {editingTrainer ? 'Update Trainer' : 'Add Trainer'}
+                  </Button>
+                </Modal.Footer>
+              </Modal>
+
               <Table responsive variant="dark" striped hover>
                 <thead>
                   <tr>
@@ -397,16 +479,29 @@ const AdminDashboard: React.FC = () => {
                     <th>Experience</th>
                     <th>Hourly Rate</th>
                     <th>Rating</th>
+                    <th>Actions</th>
                   </tr>
                 </thead>
                 <tbody>
                   {trainers.map((t) => (
                     <tr key={t.id}>
-                      <td>{t.name}</td>
+                      <td><strong>{t.name}</strong></td>
                       <td>{t.specialty}</td>
-                      <td>{t.experienceYears} yrs</td>
-                      <td>₹{t.hourlyRate}</td>
-                      <td>{t.rating}</td>
+                      <td><Badge bg="primary">{t.experienceYears} yrs</Badge></td>
+                      <td><strong>₹{t.hourlyRate}/hr</strong></td>
+                      <td>
+                        <Badge bg={t.rating >= 4.5 ? 'success' : 'info'}>
+                          ⭐ {t.rating}
+                        </Badge>
+                      </td>
+                      <td>
+                        <Button size="sm" variant="outline-warning" className="me-2">
+                          <FaEdit /> Edit
+                        </Button>
+                        <Button size="sm" variant="outline-danger">
+                          <FaTrash /> Delete
+                        </Button>
+                      </td>
                     </tr>
                   ))}
                 </tbody>

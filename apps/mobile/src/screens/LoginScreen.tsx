@@ -44,6 +44,7 @@ export const LoginScreen: React.FC<Props> = ({ onLoginSuccess }) => {
       if (mode === 'login') {
         const result = await mobileApi.login(email.trim(), password);
         toast.success('Welcome back!');
+        // Pass user with role info to properly navigate
         onLoginSuccess(result.user);
       } else if (mode === 'register') {
         await mobileApi.register({

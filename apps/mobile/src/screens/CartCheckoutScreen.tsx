@@ -62,100 +62,205 @@ export const CartCheckoutScreen: React.FC<Props> = ({ user, onBack }) => {
   };
 
   return (
-    <ScrollView style={styles.container} contentContainerStyle={{ paddingBottom: 32 }}>
-      {onBack && (
-        <Pressable style={styles.backBtn} onPress={onBack}>
-          <Icon name="arrow-back" size={18} color={COLORS.white} />
-          <Text style={styles.backText}>Back</Text>
-        </Pressable>
-      )}
-      <Text style={styles.heading}>Shopping Cart & Checkout</Text>
-
-      {items.length === 0 ? (
-        <View style={styles.emptyBox}>
-          <Text style={styles.emptyText}>Your cart is empty. Add equipment from Services.</Text>
+    <View style={styles.container}>
+      {/* Header */}
+      <View style={styles.cartHeader}>
+        <View style={styles.headerContent}>
+          <Icon name="cart" size={24} color={COLORS.white} />
+          <Text style={styles.cartTitle}>Shopping Cart</Text>
         </View>
-      ) : (
-        <>
-          {items.map((item) => (
-            <View key={item.service.id} style={styles.itemCard}>
-              <View style={{ flex: 1 }}>
-                <Text style={styles.itemTitle}>{item.service.title}</Text>
-                <Text style={styles.itemPrice}>₹{item.service.price.toLocaleString()}</Text>
+        <View style={styles.headerMeta}>
+          <Text style={styles.itemCount}>{items.length} items</Text>
+          <Text style={styles.cartTotal}>Total: ₹{totalPrice.toLocaleString()}</Text>
+        </View>
+      </View>
+
+      <ScrollView style={styles.scrollContent} contentContainerStyle={{ paddingBottom: 32 }}>
+        {items.length === 0 ? (
+          <View style={styles.emptyContainer}>
+            <Icon name="cart" size={64} color={COLORS.muted} />
+            <Text style={styles.emptyTitle}>Your cart is empty</Text>
+            <Text style={styles.emptyText}>Looks like you haven't added any items to your cart yet.</Text>
+            {onBack && (
+              <Pressable style={styles.startShoppingBtn} onPress={onBack}>
+                <Text style={styles.startShoppingText}>Start Shopping</Text>
+              </Pressable>
+            )}
+          </View>
+        ) : (
+          <>
+            {/* Cart Items */}
+            <View style={styles.itemsList}>
+              {items.map((item) => (
+                <View key={item.service.id} style={styles.itemCard}>
+                  <View style={styles.itemInfo}>
+                    <Text style={styles.itemTitle}>{item.service.title}</Text>
+                    <Text style={styles.itemCategory}>{item.service.category}</Text>
+                    <Text style={styles.itemPrice}>₹{item.service.price.toLocaleString()}</Text>
+                  </View>
+
+                  <View style={styles.itemActions}>
+                    <View style={styles.qtyControl}>
+                      <Pressable
+                        style={styles.qtyBtn}
+                        onPress={() => updateQuantity(item.service.id, item.quantity - 1)}
+                      >
+                        <Text style={styles.qtyBtnText}>−</Text>
+                      </Pressable>
+                      <Text style={styles.qtyVal}>{item.quantity}</Text>
+                      <Pressable
+                        style={styles.qtyBtn}
+                        onPress={() => updateQuantity(item.service.id, item.quantity + 1)}
+                      >
+                        <Text style={styles.qtyBtnText}>+</Text>
+                      </Pressable>
+                    </View>
+                    <Pressable
+                      style={styles.removeBtn}
+                      onPress={() => removeFromCart(item.service.id)}
+                    >
+                      <Icon name="trash" size={16} color={COLORS.danger} />
+                    </Pressable>
+                  </View>
+                </View>
+              ))}
+            </View>
+
+            {/* Summary */}
+            <View style={styles.summaryCard}>
+              <View style={styles.summaryRow}>
+                <Text style={styles.summaryLabel}>Subtotal</Text>
+                <Text style={styles.summaryValue}>₹{totalPrice.toLocaleString()}</Text>
               </View>
-              <View style={styles.qtyRow}>
-                <Pressable
-                  style={styles.qtyBtn}
-                  onPress={() => updateQuantity(item.service.id, item.quantity - 1)}
-                >
-                  <Text style={styles.qtyBtnText}>-</Text>
-                </Pressable>
-                <Text style={styles.qtyVal}>{item.quantity}</Text>
-                <Pressable
-                  style={styles.qtyBtn}
-                  onPress={() => updateQuantity(item.service.id, item.quantity + 1)}
-                >
-                  <Text style={styles.qtyBtnText}>+</Text>
-                </Pressable>
-                <Pressable onPress={() => removeFromCart(item.service.id)}>
-                  <Text style={styles.removeText}>Remove</Text>
-                </Pressable>
+              <View style={styles.summaryRow}>
+                <Text style={styles.summaryLabel}>Shipping</Text>
+                <Text style={styles.summaryValue}>FREE</Text>
+              </View>
+              <View style={styles.summaryDivider} />
+              <View style={styles.summaryRow}>
+                <Text style={styles.totalLabel}>Total</Text>
+                <Text style={styles.totalValue}>₹{totalPrice.toLocaleString()}</Text>
               </View>
             </View>
-          ))}
 
-          <View style={styles.totalRow}>
-            <Text style={styles.totalLabel}>Total</Text>
-            <Text style={styles.totalValue}>₹{totalPrice.toLocaleString()}</Text>
-          </View>
+            {/* Shipping Form */}
+            <View style={styles.formSection}>
+              <Text style={styles.formTitle}>Delivery Address</Text>
+              <TextInput
+                style={styles.input}
+                placeholder="Street Address"
+                placeholderTextColor={COLORS.muted}
+                value={address}
+                onChangeText={setAddress}
+              />
+              <View style={styles.formRow}>
+                <TextInput
+                  style={[styles.input, { flex: 2 }]}
+                  placeholder="City"
+                  placeholderTextColor={COLORS.muted}
+                  value={city}
+                  onChangeText={setCity}
+                />
+                <TextInput
+                  style={[styles.input, { flex: 1, marginLeft: 10 }]}
+                  placeholder="ZIP Code"
+                  placeholderTextColor={COLORS.muted}
+                  value={zipCode}
+                  onChangeText={setZipCode}
+                />
+              </View>
+            </View>
 
-          <Text style={styles.sectionTitle}>Shipping Details</Text>
-          <TextInput
-            style={styles.input}
-            placeholder="Street Address"
-            placeholderTextColor={COLORS.muted}
-            value={address}
-            onChangeText={setAddress}
-          />
-          <TextInput
-            style={styles.input}
-            placeholder="City"
-            placeholderTextColor={COLORS.muted}
-            value={city}
-            onChangeText={setCity}
-          />
-          <TextInput
-            style={styles.input}
-            placeholder="ZIP / PIN Code"
-            placeholderTextColor={COLORS.muted}
-            value={zipCode}
-            onChangeText={setZipCode}
-          />
-
-          <Pressable style={styles.payBtn} onPress={handleCheckout} disabled={loading}>
-            <Text style={styles.payBtnText}>
-              {loading ? 'Processing...' : `Pay ₹${totalPrice.toLocaleString()} & Place Order`}
-            </Text>
-          </Pressable>
-        </>
-      )}
-    </ScrollView>
+            {/* Checkout Button */}
+            <Pressable 
+              style={[styles.checkoutBtn, loading && styles.checkoutBtnDisabled]} 
+              onPress={handleCheckout} 
+              disabled={loading}
+            >
+              <Icon name="card" size={18} color={COLORS.white} />
+              <Text style={styles.checkoutBtnText}>
+                {loading ? 'Processing Order...' : 'Proceed to Payment'}
+              </Text>
+            </Pressable>
+          </>
+        )}
+      </ScrollView>
+    </View>
   );
 };
 
 const styles = StyleSheet.create({
-  container: { flex: 1, backgroundColor: COLORS.bg, padding: 16 },
-  backBtn: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 10 },
-  backText: { color: COLORS.white, fontWeight: '600', fontSize: 14 },
-  heading: { color: COLORS.white, fontSize: 22, fontWeight: '800', marginBottom: 16 },
-  emptyBox: {
-    backgroundColor: COLORS.surface,
-    padding: 24,
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: COLORS.border,
+  container: { 
+    flex: 1, 
+    backgroundColor: COLORS.bg,
   },
-  emptyText: { color: COLORS.muted, textAlign: 'center' },
+  cartHeader: {
+    backgroundColor: COLORS.accent,
+    paddingHorizontal: 16,
+    paddingVertical: 16,
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  headerContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 10,
+  },
+  cartTitle: {
+    color: COLORS.white,
+    fontSize: 20,
+    fontWeight: '800',
+  },
+  headerMeta: {
+    alignItems: 'flex-end',
+  },
+  itemCount: {
+    color: COLORS.white,
+    fontSize: 12,
+    fontWeight: '600',
+  },
+  cartTotal: {
+    color: COLORS.white,
+    fontSize: 14,
+    fontWeight: '800',
+    marginTop: 2,
+  },
+  scrollContent: {
+    padding: 16,
+  },
+  emptyContainer: {
+    alignItems: 'center',
+    justifyContent: 'center',
+    paddingVertical: 60,
+  },
+  emptyTitle: {
+    color: COLORS.white,
+    fontSize: 18,
+    fontWeight: '800',
+    marginTop: 16,
+  },
+  emptyText: {
+    color: COLORS.muted,
+    fontSize: 14,
+    textAlign: 'center',
+    marginTop: 8,
+  },
+  startShoppingBtn: {
+    backgroundColor: COLORS.accent,
+    paddingHorizontal: 24,
+    paddingVertical: 12,
+    borderRadius: 10,
+    marginTop: 20,
+  },
+  startShoppingText: {
+    color: COLORS.white,
+    fontWeight: '700',
+    fontSize: 14,
+  },
+  itemsList: {
+    marginBottom: 20,
+  },
   itemCard: {
     backgroundColor: COLORS.surface,
     borderRadius: 12,
@@ -164,47 +269,137 @@ const styles = StyleSheet.create({
     borderColor: COLORS.border,
     marginBottom: 10,
   },
-  itemTitle: { color: COLORS.white, fontWeight: '700', fontSize: 15 },
-  itemPrice: { color: COLORS.accent, fontWeight: '700', marginTop: 4 },
-  qtyRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 10 },
-  qtyBtn: {
-    width: 30,
-    height: 30,
-    borderRadius: 6,
+  itemInfo: {
+    marginBottom: 12,
+  },
+  itemTitle: {
+    color: COLORS.white,
+    fontWeight: '700',
+    fontSize: 15,
+  },
+  itemCategory: {
+    color: COLORS.muted,
+    fontSize: 12,
+    marginTop: 2,
+  },
+  itemPrice: {
+    color: COLORS.accent,
+    fontWeight: '800',
+    marginTop: 6,
+    fontSize: 16,
+  },
+  itemActions: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+    alignItems: 'center',
+  },
+  qtyControl: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 8,
     backgroundColor: COLORS.surfaceElevated,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    borderRadius: 8,
+  },
+  qtyBtn: {
+    width: 28,
+    height: 28,
+    borderRadius: 6,
+    backgroundColor: COLORS.border,
     alignItems: 'center',
     justifyContent: 'center',
   },
-  qtyBtnText: { color: COLORS.white, fontWeight: '700', fontSize: 16 },
-  qtyVal: { color: COLORS.white, fontWeight: '700' },
-  removeText: { color: COLORS.danger, marginLeft: 10, fontSize: 12 },
-  totalRow: {
+  qtyBtnText: {
+    color: COLORS.white,
+    fontWeight: '700',
+    fontSize: 16,
+  },
+  qtyVal: {
+    color: COLORS.white,
+    fontWeight: '700',
+    minWidth: 30,
+    textAlign: 'center',
+  },
+  removeBtn: {
+    padding: 8,
+  },
+  summaryCard: {
+    backgroundColor: COLORS.surface,
+    borderRadius: 12,
+    padding: 14,
+    borderWidth: 1,
+    borderColor: COLORS.border,
+    marginBottom: 20,
+  },
+  summaryRow: {
     flexDirection: 'row',
     justifyContent: 'space-between',
-    paddingVertical: 14,
-    borderTopWidth: 1,
-    borderBottomWidth: 1,
-    borderColor: COLORS.border,
-    marginVertical: 12,
+    paddingVertical: 8,
   },
-  totalLabel: { color: COLORS.white, fontSize: 17, fontWeight: '700' },
-  totalValue: { color: COLORS.accent, fontSize: 18, fontWeight: '800' },
-  sectionTitle: { color: COLORS.white, fontSize: 16, fontWeight: '700', marginBottom: 10 },
+  summaryLabel: {
+    color: COLORS.muted,
+    fontSize: 14,
+    fontWeight: '600',
+  },
+  summaryValue: {
+    color: COLORS.white,
+    fontSize: 14,
+    fontWeight: '700',
+  },
+  summaryDivider: {
+    height: 1,
+    backgroundColor: COLORS.border,
+    marginVertical: 10,
+  },
+  totalLabel: {
+    color: COLORS.white,
+    fontSize: 15,
+    fontWeight: '800',
+  },
+  totalValue: {
+    color: COLORS.accent,
+    fontSize: 16,
+    fontWeight: '800',
+  },
+  formSection: {
+    marginBottom: 20,
+  },
+  formTitle: {
+    color: COLORS.white,
+    fontSize: 16,
+    fontWeight: '800',
+    marginBottom: 12,
+  },
+  formRow: {
+    flexDirection: 'row',
+  },
   input: {
     backgroundColor: COLORS.surface,
     color: COLORS.white,
     borderRadius: 10,
-    padding: 12,
+    paddingHorizontal: 14,
+    paddingVertical: 12,
     borderWidth: 1,
     borderColor: COLORS.border,
     marginBottom: 10,
+    fontSize: 14,
   },
-  payBtn: {
+  checkoutBtn: {
     backgroundColor: COLORS.accent,
-    padding: 15,
+    paddingVertical: 14,
     borderRadius: 10,
+    flexDirection: 'row',
     alignItems: 'center',
-    marginTop: 6,
+    justifyContent: 'center',
+    gap: 10,
   },
-  payBtnText: { color: COLORS.white, fontWeight: '700', fontSize: 15 },
+  checkoutBtnDisabled: {
+    opacity: 0.6,
+  },
+  checkoutBtnText: {
+    color: COLORS.white,
+    fontWeight: '800',
+    fontSize: 15,
+  },
 });
