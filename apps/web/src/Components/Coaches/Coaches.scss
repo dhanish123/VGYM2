@@ -1,0 +1,474 @@
+.coaches {
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
+  position: relative;
+  padding-top: 100px;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0, 0, 0, 0.4);
+    z-index: 1;
+  }
+
+  &>* {
+    position: relative;
+    z-index: 2;
+  }
+
+  // Main container for coaches content
+  &__container {
+    padding: 20px;
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  // Outer wrapper for coaches section
+  &__outer {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    width: 100%;
+
+    // Heading section styling
+    &__heading {
+      text-align: center;
+      margin-bottom: 40px;
+      position: relative;
+      padding-top: 60px;
+
+      .back-button {
+        position: absolute;
+        top: 0;
+        left: 0;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 20px;
+        background: rgba(255, 68, 68, 0.8);
+        color: white;
+        border: none;
+        border-radius: 8px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: all 0.3s ease;
+        z-index: 10;
+        white-space: nowrap;
+
+        &:hover {
+          background: rgba(255, 68, 68, 1);
+          transform: translateY(-2px);
+        }
+
+        svg {
+          flex-shrink: 0;
+        }
+      }
+
+      h1 {
+        margin-bottom: 20px;
+
+        .heading-accent {
+          color: #ff4444;
+          position: relative;
+
+          &::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 100%;
+            height: 2px;
+            background-color: #ff4444;
+          }
+        }
+
+        .heading-light {
+          color: white;
+        }
+      }
+
+      p {
+        color: #f2f2f2;
+        font-size: 18px;
+        margin: 0;
+      }
+    }
+
+    // Coaches grid styling
+    &__name {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      width: 100%;
+      max-width: 1200px;
+      margin: 0 auto;
+
+      &__all {
+        background: rgba(0, 0, 0, 0.6);
+        border-radius: 16px;
+        padding: 20px;
+        text-align: center;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+
+        &:hover {
+          transform: translateY(-5px);
+          box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        &__img {
+          width: 120px;
+          height: 120px;
+          margin: 0 auto 20px;
+          border-radius: 50%;
+          overflow: hidden;
+          border: 3px solid #ff4444;
+
+          img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+          }
+        }
+
+        &__text {
+          h3 {
+            color: white;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 10px;
+          }
+
+          p {
+            color: #f2f2f2;
+            font-size: 14px;
+            margin-bottom: 8px;
+            line-height: 1.4;
+          }
+        }
+      }
+    }
+
+    // Back button styling
+    &__back {
+      text-align: center;
+      margin-top: 40px;
+
+      button {
+        background: rgba(255, 68, 68, 0.1);
+        border: 2px solid #ff4444;
+        color: #ff4444;
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-size: 16px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+
+        &:hover {
+          background: #ff4444;
+          color: white;
+          transform: translateY(-2px);
+        }
+
+        svg {
+          font-size: 18px;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 991px) and (min-width: 768px) {
+  .coaches {
+    padding-top: 15px;
+
+    &__container {
+      padding: 15px;
+    }
+
+    &__outer {
+      gap: 30px;
+
+      &__heading {
+        margin-bottom: 30px;
+        padding-top: 90px;
+
+        .back-button {
+          top: 0;
+          left: 0;
+          padding: 8px 16px;
+          font-size: 14px;
+          gap: 6px;
+        }
+
+        h1 {
+          font-size: 28px;
+          margin-bottom: 15px;
+        }
+
+        p {
+          font-size: 16px;
+        }
+      }
+
+      &__name {
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 25px;
+
+        &__all {
+          padding: 15px;
+
+          &__img {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 15px;
+          }
+
+          &__text {
+            h3 {
+              font-size: 18px;
+            }
+
+            p {
+              font-size: 13px;
+            }
+          }
+        }
+      }
+
+      &__back {
+        margin-top: 30px;
+
+        button {
+          padding: 10px 20px;
+          font-size: 14px;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 767px) {
+  .coaches {
+    padding-top: 12px;
+
+    &__container {
+      padding: 12px;
+    }
+
+    &__outer {
+      gap: 25px;
+
+      &__heading {
+        margin-bottom: 25px;
+        padding-top: 80px;
+
+        .back-button {
+          top: 0;
+          left: 0;
+          padding: 6px 12px;
+          font-size: 13px;
+          gap: 4px;
+        }
+
+        h1 {
+          font-size: 24px;
+          margin-bottom: 12px;
+        }
+
+        p {
+          font-size: 15px;
+        }
+      }
+
+      &__name {
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 20px;
+
+        &__all {
+          padding: 15px;
+
+          &__img {
+            width: 100px;
+            height: 100px;
+            margin-bottom: 15px;
+          }
+
+          &__text {
+            h3 {
+              font-size: 18px;
+            }
+
+            p {
+              font-size: 13px;
+            }
+          }
+        }
+      }
+
+      &__back {
+        margin-top: 25px;
+
+        button {
+          padding: 8px 16px;
+          font-size: 13px;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .coaches {
+    padding-top: 10px;
+
+    &__container {
+      padding: 10px;
+    }
+
+    &__outer {
+      gap: 20px;
+
+      &__heading {
+        margin-bottom: 20px;
+        padding-top: 70px;
+
+        .back-button {
+          top: 0;
+          left: 0;
+          padding: 5px 10px;
+          font-size: 12px;
+          gap: 3px;
+        }
+
+        h1 {
+          font-size: 20px;
+          margin-bottom: 10px;
+        }
+
+        p {
+          font-size: 14px;
+        }
+      }
+
+      &__name {
+        grid-template-columns: 1fr;
+        gap: 15px;
+
+        &__all {
+          padding: 12px;
+
+          &__img {
+            width: 80px;
+            height: 80px;
+            margin-bottom: 12px;
+          }
+
+          &__text {
+            h3 {
+              font-size: 16px;
+            }
+
+            p {
+              font-size: 12px;
+            }
+          }
+        }
+      }
+
+      &__back {
+        margin-top: 20px;
+
+        button {
+          padding: 6px 12px;
+          font-size: 12px;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 360px) {
+  .coaches {
+    padding-top: 8px;
+
+    &__container {
+      padding: 8px;
+    }
+
+    &__outer {
+      gap: 15px;
+
+      &__heading {
+        margin-bottom: 15px;
+        padding-top: 60px;
+
+        .back-button {
+          top: 0;
+          left: 0;
+          padding: 4px 8px;
+          font-size: 11px;
+          gap: 2px;
+        }
+
+        h1 {
+          font-size: 18px;
+          margin-bottom: 8px;
+        }
+
+        p {
+          font-size: 13px;
+        }
+      }
+
+      &__name {
+        gap: 12px;
+
+        &__all {
+          padding: 10px;
+
+          &__img {
+            width: 70px;
+            height: 70px;
+            margin-bottom: 10px;
+          }
+
+          &__text {
+            h3 {
+              font-size: 15px;
+            }
+
+            p {
+              font-size: 11px;
+            }
+          }
+        }
+      }
+
+      &__back {
+        margin-top: 15px;
+
+        button {
+          padding: 5px 10px;
+          font-size: 11px;
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,213 @@
+@use "sass:color";
+
+// ===== VGym SCSS Variables =====
+// This file contains all global SCSS variables for the VGym application
+
+// ===== COLORS =====
+$primary-color: #e63946;
+$secondary-color: #6c757d;
+$success-color: #28a745;
+$danger-color: #dc3545;
+$warning-color: #ffc107;
+$info-color: #17a2b8;
+$light-color: #f8f9fa;
+$dark-color: #343a40;
+
+// ===== THEME COLORS =====
+$theme-colors: (
+  'primary': $primary-color,
+  'secondary': $secondary-color,
+  'success': $success-color,
+  'danger': $danger-color,
+  'warning': $warning-color,
+  'info': $info-color,
+  'light': $light-color,
+  'dark': $dark-color
+);
+
+// ===== TYPOGRAPHY =====
+$font-family-base: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+$font-family-heading: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+$font-size-base: 1rem;
+$font-size-lg: 1.25rem;
+$font-size-sm: 0.875rem;
+$font-weight-normal: 400;
+$font-weight-bold: 700;
+$line-height-base: 1.6;
+
+// ===== SPACING =====
+$spacer: 1rem;
+$spacers: (
+  0: 0,
+  1: $spacer * 0.25,
+  2: $spacer * 0.5,
+  3: $spacer,
+  4: $spacer * 1.5,
+  5: $spacer * 3
+);
+
+// ===== BORDERS =====
+$border-width: 1px;
+$border-color: #dee2e6;
+$border-radius: 0.375rem;
+$border-radius-lg: 0.5rem;
+$border-radius-sm: 0.25rem;
+
+// ===== SHADOWS =====
+$box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+$box-shadow-lg: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+$box-shadow-sm: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+
+// ===== TRANSITIONS =====
+$transition-base: all 0.15s ease-in-out;
+$transition-fade: opacity 0.15s linear;
+$transition-collapse: height 0.35s ease;
+
+// ===== BREAKPOINTS =====
+$grid-breakpoints: (
+  xs: 0,
+  sm: 576px,
+  md: 768px,
+  lg: 992px,
+  xl: 1200px,
+  xxl: 1400px
+);
+
+// ===== CONTAINER MAX WIDTHS =====
+$container-max-widths: (
+  sm: 540px,
+  md: 720px,
+  lg: 960px,
+  xl: 1140px,
+  xxl: 1320px
+);
+
+// ===== Z-INDEX =====
+$z-index-dropdown: 1000;
+$z-index-sticky: 1020;
+$z-index-fixed: 1030;
+$z-index-modal-backdrop: 1040;
+$z-index-modal: 1050;
+$z-index-popover: 1060;
+$z-index-tooltip: 1070;
+
+// ===== CUSTOM VGym VARIABLES =====
+$gym-primary: #e63946;
+$gym-secondary: #6c757d;
+$gym-accent: #c82333;
+$gym-dark: #2c3e50;
+$gym-light: #ecf0f1;
+
+// ===== AUDIO PLAYER STYLES =====
+$audio-border-color: #ccc;
+$audio-border-active: $gym-primary;
+$audio-border-radius: 5px;
+
+// ===== CART STYLES =====
+$cart-badge-color: $danger-color;
+$cart-badge-size: 1.2rem;
+
+// ===== NAVIGATION =====
+$nav-bg-color: rgba(0, 0, 0, 0.8);
+$nav-text-color: #fff;
+$nav-hover-color: $gym-primary;
+
+// ===== BUTTONS =====
+$btn-primary-bg: $gym-primary;
+$btn-primary-border: $gym-primary;
+$btn-primary-hover: color.adjust($gym-primary, $lightness: -10%);
+
+// ===== FORMS =====
+$input-border-color: #ced4da;
+$input-focus-border-color: $gym-primary;
+$input-focus-box-shadow: 0 0 0 0.2rem rgba(230, 57, 70, 0.25);
+
+// ===== CARDS =====
+$card-border-color: #dee2e6;
+$card-border-radius: $border-radius;
+$card-box-shadow: $box-shadow;
+
+// ===== MODALS =====
+$modal-backdrop-bg: rgba(0, 0, 0, 0.5);
+$modal-content-border-radius: $border-radius-lg;
+
+// ===== TOASTS =====
+$toast-bg-color: #fff;
+$toast-border-color: #dee2e6;
+$toast-border-radius: $border-radius;
+
+// ===== LOADING SPINNER =====
+$spinner-size: 3rem;
+$spinner-border-width: 0.25em;
+$spinner-color: $gym-primary;
+
+// ===== UTILITY MIXINS =====
+@mixin flex-center {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+@mixin responsive($breakpoint) {
+  @if map-has-key($grid-breakpoints, $breakpoint) {
+    @media (min-width: map-get($grid-breakpoints, $breakpoint)) {
+      @content;
+    }
+  }
+}
+
+@mixin button-variant($background, $border, $color: #fff) {
+  background-color: $background;
+  border-color: $border;
+  color: $color;
+
+  &:hover {
+    background-color: color.adjust($background, $lightness: -10%);
+    border-color: color.adjust($border, $lightness: -10%);
+    color: $color;
+  }
+
+  &:focus {
+    box-shadow: 0 0 0 0.2rem rgba($background, 0.25);
+  }
+}
+
+@mixin card-style {
+  background: #fff;
+  border: 1px solid $card-border-color;
+  border-radius: $card-border-radius;
+  box-shadow: $card-box-shadow;
+  transition: $transition-base;
+
+  &:hover {
+    box-shadow: $box-shadow-lg;
+    transform: translateY(-2px);
+  }
+}
+
+@mixin text-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+@mixin fade-in($duration: 0.3s) {
+  animation: fadeIn $duration ease-in-out;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

@@ -1,0 +1,111 @@
+.quiz-page {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+  padding: 20px;
+  padding-top: 100px;
+
+  .container {
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .quiz-header {
+    text-align: center;
+    margin-bottom: 40px;
+    color: white;
+    position: relative;
+    padding-top: 60px; 
+
+    .back-button {
+      position: absolute;
+      top: 0;
+      left: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 20px;
+      background: rgba(255, 68, 68, 0.8);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 16px;
+      transition: all 0.3s ease;
+      z-index: 10;
+
+      &:hover {
+        background: rgba(255, 68, 68, 1);
+        transform: translateY(-2px);
+      }
+    }
+
+    h1 {
+      font-size: 36px;
+      font-weight: 800;
+      margin-bottom: 15px;
+      text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    }
+
+    p {
+      font-size: 18px;
+      opacity: 0.9;
+      max-width: 600px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 768px) {
+  .quiz-page {
+    padding: 15px;
+    padding-top: 90px;
+
+    .quiz-header {
+      margin-bottom: 30px;
+      padding-top: 50px; 
+
+      .back-button {
+        top: 0;
+        left: 0;
+        padding: 8px 16px;
+        font-size: 14px;
+      }
+
+      h1 {
+        font-size: 28px;
+      }
+
+      p {
+        font-size: 16px;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .quiz-page {
+    padding: 10px;
+    padding-top: 80px;
+
+    .quiz-header {
+      padding-top: 45px; 
+
+      .back-button {
+        top: 0;
+        left: 0;
+        padding: 6px 12px;
+        font-size: 12px;
+      }
+
+      h1 {
+        font-size: 24px;
+      }
+
+      p {
+        font-size: 14px;
+      }
+    }
+  }
+}

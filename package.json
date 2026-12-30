@@ -1,0 +1,24 @@
+{
+  "name": "vgym-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VGym Full-Stack Multi-Platform Gym & Fitness Management Platform",
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev:web": "npm run dev:vite --workspace=@vgym/web",
+    "dev:backend": "npm run dev --workspace=@vgym/backend",
+    "build:shared": "npm run build --workspace=@vgym/shared",
+    "build:web": "npm run build --workspace=@vgym/web",
+    "build:backend": "npm run build --workspace=@vgym/backend",
+    "lint:web": "npm run lint --workspace=@vgym/web",
+    "docker:up": "docker compose up -d",
+    "docker:down": "docker compose down"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=9.0.0"
+  }
+}

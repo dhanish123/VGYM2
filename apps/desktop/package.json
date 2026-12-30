@@ -1,0 +1,38 @@
+{
+  "name": "@vgym/desktop",
+  "version": "1.0.0",
+  "private": true,
+  "description": "VGym Electron + React + TypeScript Windows Desktop Application",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "dev": "vite",
+    "build:renderer": "vite build",
+    "build:electron": "tsc -p tsconfig.electron.json",
+    "build": "npm run build:renderer && npm run build:electron",
+    "dist:win": "npm run build && electron-builder --win"
+  },
+  "dependencies": {
+    "@vgym/shared": "*",
+    "axios": "^1.7.9",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/react": "^19.1.10",
+    "@types/react-dom": "^19.1.7",
+    "@vitejs/plugin-react": "^5.0.0",
+    "electron": "^34.0.0",
+    "electron-builder": "^25.1.8",
+    "typescript": "^5.7.2",
+    "vite": "^7.1.2"
+  },
+  "build": {
+    "appId": "com.vgym.desktop",
+    "productName": "VGym Desktop",
+    "files": ["dist/**/*", "dist-electron/**/*"],
+    "win": {
+      "target": ["nsis"]
+    }
+  }
+}

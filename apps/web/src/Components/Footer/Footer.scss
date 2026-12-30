@@ -1,0 +1,183 @@
+
+.footer {
+  color: #fff;
+  padding: 50px 20px 20px;
+  position: relative;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1.5fr;
+  gap: 32px;
+}
+
+.footer-logo {
+  height: 48px;
+}
+
+.footer-desc {
+  margin: 16px 0 20px 0;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.socials {
+  display: flex;
+  gap: 12px;
+}
+
+.socials a {
+  width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.08);
+  color: #fff;
+  transition: transform 0.2s, background 0.2s;
+}
+
+.socials a:hover {
+  transform: translateY(-2px);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.footer-col h4 {
+  margin: 0 0 12px 0;
+}
+
+.footer-col.links ul,
+.footer-col.contact ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start; 
+  justify-content: flex-start; 
+  text-align: left; 
+}
+
+.footer-col.links a {
+  color: #fff;
+  text-decoration: none;
+  opacity: .9;
+}
+
+.footer-col.links a:hover {
+  opacity: 1;
+}
+
+.footer-col.contact li {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.footer-col.contact a {
+  color: #fff;
+  text-decoration: none;
+}
+
+.subscribe-form {
+  display: flex;
+  gap: 10px;
+}
+
+.subscribe-form input {
+  flex: 1;
+  padding: 10px 12px;
+  border-radius: 8px;
+  border: none;
+}
+
+.subscribe-form button {
+  padding: 10px 16px;
+  border: none;
+  border-radius: 8px;
+  background: #c82333;
+  color: #fff;
+  cursor: pointer;
+}
+
+.footer-bottom {
+  max-width: 1200px;
+  margin: 30px auto 0 auto;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.legal-links {
+  display: flex;
+  gap: 16px;
+}
+
+.legal-links a {
+  color: #fff;
+  opacity: .9;
+  text-decoration: none;
+}
+
+.legal-links a:hover {
+  opacity: 1;
+}
+
+@media (max-width: 992px) {
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 576px) {
+  .footer {
+    text-align: center;
+  }
+  .footer-col.links ul,
+  .footer-col.contact ul {
+    align-items: center; 
+    justify-content: center; 
+    text-align: center; 
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+    justify-items: center;
+
+  }
+
+  .footer-col {
+    width: 100%;
+  }
+
+  .socials {
+    justify-content: center;
+  }
+
+  .subscribe-form {
+    flex-direction: column;
+    align-items: stretch;
+
+  }
+
+  .subscribe-form input,
+  .subscribe-form button {
+    width: 100%;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    text-align: center;
+  }
+
+  .legal-links {
+    justify-content: center;
+  }
+}

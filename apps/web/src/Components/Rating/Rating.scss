@@ -1,0 +1,84 @@
+.rating-container {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin: 20px 0;
+
+  .stars-wrapper {
+    display: flex;
+    gap: 5px;
+    align-items: center;
+
+    .star {
+      font-size: 32px;
+      cursor: pointer;
+      color: #ddd;
+      transition: all 0.2s ease;
+      user-select: none;
+
+      &:hover {
+        color: #ffd700;
+        transform: scale(1.1);
+      }
+
+      &.active {
+        color: #ffd700;
+        text-shadow: 0 0 10px rgba(255, 215, 0, 0.5);
+      }
+    }
+  }
+
+  .rating-text {
+    display: flex;
+    align-items: baseline;
+    gap: 2px;
+
+    .rating-value {
+      font-size: 24px;
+      font-weight: bold;
+      color: #ffd700;
+    }
+
+    .rating-max {
+      font-size: 16px;
+      color: #666;
+    }
+  }
+}
+
+.rating-section {
+  margin: 30px 0;
+  padding: 20px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+
+  h3 {
+    margin: 0 0 15px 0;
+    color: white;
+    font-size: 18px;
+    font-weight: 600;
+  }
+
+  .rating-feedback {
+    margin-top: 15px;
+    padding: 15px;
+    background: rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+
+    p {
+      margin: 0 0 8px 0;
+      color: white;
+      font-size: 14px;
+    }
+
+    .rating-message {
+      margin: 0 !important;
+      color: #4ade80 !important;
+      font-weight: 600;
+      font-size: 13px;
+    }
+  }
+}
+  

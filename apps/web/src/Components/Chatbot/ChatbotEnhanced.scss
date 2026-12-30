@@ -1,0 +1,765 @@
+@use '../../styles/variables.scss';
+
+.chatbot-enhanced-container {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  z-index: 1000;
+  font-family: 'Arial', sans-serif;
+
+  .chatbot-toggle {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #ff4444 0%, #cc3333 100%);
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    box-shadow: 0 4px 20px rgba(255, 68, 68, 0.3);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+
+    &::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+      transition: left 0.5s;
+    }
+
+    &:hover {
+      transform: scale(1.1);
+      box-shadow: 0 6px 25px rgba(255, 68, 68, 0.4);
+
+      &::before {
+        left: 100%;
+      }
+    }
+
+    &.active {
+      background: linear-gradient(135deg, #ff4444 0%, #cc3333 100%);
+    }
+
+    &:focus {
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(255, 68, 68, 0.3);
+    }
+  }
+
+  .chatbot-window {
+    position: absolute;
+    bottom: 80px;
+    right: 0;
+    width: 380px;
+    height: 550px;
+    background: white;
+    border-radius: 20px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    animation: slideIn 0.3s ease-out;
+
+    @media (max-width: 480px) {
+      width: 340px;
+      height: 500px;
+      right: -10px;
+    }
+
+    .chatbot-header {
+      background: linear-gradient(135deg, #ff4444 0%, #cc3333 100%);
+      color: white;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      position: relative;
+
+      .chatbot-avatar {
+        width: 40px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 18px;
+      }
+
+      .chatbot-info {
+        flex: 1;
+
+        h4 {
+          margin: 0;
+          font-size: 16px;
+          font-weight: 600;
+        }
+
+        .status {
+          font-size: 12px;
+          opacity: 0.8;
+          display: flex;
+          align-items: center;
+          gap: 5px;
+
+          &::before {
+            content: '';
+            width: 8px;
+            height: 8px;
+            background: #4ade80;
+            border-radius: 50%;
+            display: inline-block;
+          }
+        }
+      }
+
+      .close-btn {
+        background: none;
+        border: none;
+        color: white;
+        font-size: 18px;
+        cursor: pointer;
+        padding: 5px;
+        border-radius: 50%;
+        transition: background-color 0.2s;
+
+        &:hover {
+          background: rgba(255, 255, 255, 0.1);
+        }
+      }
+    }
+
+    .chatbot-messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      background: #f8f9fa;
+
+      &::-webkit-scrollbar {
+        width: 6px;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: #f1f1f1;
+        border-radius: 3px;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: #c1c1c1;
+        border-radius: 3px;
+
+        &:hover {
+          background: #a8a8a8;
+        }
+      }
+
+      .message {
+        display: flex;
+        gap: 10px;
+        margin-bottom: 15px;
+        animation: fadeIn 0.3s ease-in;
+
+        &.user {
+          flex-direction: row-reverse;
+
+          .message-content {
+            background: linear-gradient(135deg, #ff4444 0%, #cc3333 100%);
+            color: white;
+            border-radius: 18px 18px 4px 18px;
+
+            .message-time {
+              color: rgba(255, 255, 255, 0.7);
+            }
+          }
+        }
+
+        &.bot {
+          .message-content {
+            background: white;
+            color: #333;
+            border-radius: 18px 18px 18px 4px;
+            border: 1px solid #e9ecef;
+          }
+        }
+
+        .message-avatar {
+          width: 32px;
+          height: 32px;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 14px;
+          flex-shrink: 0;
+
+          .user & {
+            background: linear-gradient(135deg, #ff4444 0%, #cc3333 100%);
+            color: white;
+          }
+
+          .bot & {
+            background: #e9ecef;
+            color: #6c757d;
+          }
+        }
+
+        .message-content {
+          max-width: 75%;
+          padding: 12px 16px;
+          box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+
+          .message-text {
+            font-size: 14px;
+            line-height: 1.4;
+            margin-bottom: 8px;
+            word-wrap: break-word;
+          }
+
+          .rich-content-wrapper {
+            margin: 12px 0;
+
+            .rich-content {
+              &.cards {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+
+                .card {
+                  background: #f8f9fa;
+                  border-radius: 12px;
+                  padding: 16px;
+                  border: 1px solid #e9ecef;
+                  transition: transform 0.2s;
+
+                  &:hover {
+                    transform: translateY(-2px);
+                  }
+
+                  .card-header {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    margin-bottom: 12px;
+
+                    .card-icon {
+                      font-size: 20px;
+                    }
+
+                    h5 {
+                      margin: 0;
+                      font-size: 14px;
+                      font-weight: 600;
+                      flex: 1;
+                    }
+
+                    .price {
+                      font-weight: 700;
+                      color: #ff4444;
+                      font-size: 14px;
+                    }
+                  }
+
+                  .features {
+                    list-style: none;
+                    padding: 0;
+                    margin: 0;
+
+                    li {
+                      font-size: 12px;
+                      color: #6c757d;
+                      margin-bottom: 4px;
+                      padding-left: 16px;
+                      position: relative;
+
+                      &::before {
+                        content: '✓';
+                        position: absolute;
+                        left: 0;
+                        color: #28a745;
+                        font-weight: bold;
+                      }
+                    }
+                  }
+                }
+              }
+
+              &.schedule {
+                background: #f8f9fa;
+                border-radius: 12px;
+                padding: 16px;
+                border: 1px solid #e9ecef;
+
+                .schedule-header {
+                  display: flex;
+                  align-items: center;
+                  gap: 8px;
+                  font-weight: 600;
+                  margin-bottom: 12px;
+                  color: #495057;
+                }
+
+                .schedule-item {
+                  display: flex;
+                  align-items: center;
+                  gap: 12px;
+                  padding: 8px 0;
+                  border-bottom: 1px solid #e9ecef;
+
+                  &:last-child {
+                    border-bottom: none;
+                  }
+
+                  .time {
+                    font-weight: 600;
+                    color: #ff4444;
+                    min-width: 60px;
+                    font-size: 12px;
+                  }
+
+                  .class-info {
+                    flex: 1;
+
+                    .class-name {
+                      font-weight: 600;
+                      font-size: 13px;
+                    }
+
+                    .trainer {
+                      font-size: 11px;
+                      color: #6c757d;
+                    }
+                  }
+
+                  .capacity {
+                    font-size: 11px;
+                    color: #28a745;
+                    font-weight: 600;
+                  }
+                }
+              }
+
+              &.equipment {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+
+                .equipment-category {
+                  background: #f8f9fa;
+                  border-radius: 12px;
+                  padding: 12px;
+                  border: 1px solid #e9ecef;
+
+                  .category-header {
+                    display: flex;
+                    align-items: center;
+                    gap: 8px;
+                    margin-bottom: 8px;
+
+                    .category-icon {
+                      font-size: 16px;
+                    }
+
+                    h6 {
+                      margin: 0;
+                      font-size: 13px;
+                      font-weight: 600;
+                    }
+                  }
+
+                  .equipment-list {
+                    display: flex;
+                    flex-wrap: wrap;
+                    gap: 6px;
+
+                    .equipment-item {
+                      background: white;
+                      padding: 4px 8px;
+                      border-radius: 6px;
+                      font-size: 11px;
+                      color: #495057;
+                      border: 1px solid #dee2e6;
+                    }
+                  }
+                }
+              }
+
+              &.trainers {
+                display: flex;
+                flex-direction: column;
+                gap: 12px;
+
+                .trainer-card {
+                  background: #f8f9fa;
+                  border-radius: 12px;
+                  padding: 16px;
+                  border: 1px solid #e9ecef;
+
+                  .trainer-info {
+                    h6 {
+                      margin: 0 0 4px 0;
+                      font-size: 14px;
+                      font-weight: 600;
+                    }
+
+                    .specialty {
+                      font-size: 12px;
+                      color: #667eea;
+                      margin-bottom: 8px;
+                    }
+
+                    .details {
+                      display: flex;
+                      justify-content: space-between;
+                      font-size: 11px;
+                      color: #6c757d;
+                      margin-bottom: 8px;
+                    }
+
+                    .availability {
+                      font-size: 11px;
+                      color: #28a745;
+                      font-weight: 600;
+                    }
+                  }
+                }
+              }
+            }
+          }
+
+          .quick-replies {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin: 12px 0 8px 0;
+
+            .quick-reply-btn {
+              background: #f8f9fa;
+              border: 1px solid #e9ecef;
+              border-radius: 20px;
+              padding: 8px 12px;
+              font-size: 12px;
+              cursor: pointer;
+              transition: all 0.2s;
+              display: flex;
+              align-items: center;
+              gap: 6px;
+              color: #495057;
+
+              &:hover {
+                background: #ff4444;
+                color: white;
+                border-color: #ff4444;
+                transform: translateY(-1px);
+              }
+
+              .reply-icon {
+                font-size: 14px;
+              }
+            }
+          }
+
+          .message-time {
+            font-size: 11px;
+            opacity: 0.6;
+          }
+        }
+
+        .typing-indicator {
+          display: flex;
+          gap: 4px;
+          padding: 8px 0;
+
+          span {
+            width: 8px;
+            height: 8px;
+            background: #6c757d;
+            border-radius: 50%;
+            animation: typing 1.4s infinite ease-in-out;
+
+            &:nth-child(1) { animation-delay: -0.32s; }
+            &:nth-child(2) { animation-delay: -0.16s; }
+            &:nth-child(3) { animation-delay: 0s; }
+          }
+        }
+      }
+    }
+
+    .chatbot-input {
+      padding: 20px;
+      background: white;
+      border-top: 1px solid #e9ecef;
+
+      .input-container {
+        display: flex;
+        gap: 10px;
+        align-items: flex-end;
+
+        .message-input {
+          flex: 1;
+          border: 2px solid #e9ecef;
+          border-radius: 20px;
+          padding: 12px 16px;
+          font-size: 14px;
+          resize: none;
+          outline: none;
+          transition: border-color 0.2s;
+          font-family: inherit;
+          max-height: 100px;
+          min-height: 44px;
+
+          &:focus {
+            border-color: #ff4444;
+          }
+
+          &::placeholder {
+            color: #6c757d;
+          }
+        }
+
+        .send-btn {
+          width: 44px;
+          height: 44px;
+          border-radius: 50%;
+          background: linear-gradient(135deg, #ff4444 0%, #cc3333 100%);
+          border: none;
+          color: white;
+          cursor: pointer;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          transition: all 0.2s;
+          flex-shrink: 0;
+
+          &:hover:not(:disabled) {
+            transform: scale(1.05);
+            box-shadow: 0 4px 12px rgba(255, 68, 68, 0.3);
+          }
+
+          &:disabled {
+            background: #e9ecef;
+            color: #6c757d;
+            cursor: not-allowed;
+          }
+
+          &:focus {
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(255, 68, 68, 0.3);
+          }
+        }
+      }
+    }
+  }
+}
+
+// Animations
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes typing {
+  0%, 80%, 100% {
+    transform: scale(0.8);
+    opacity: 0.5;
+  }
+  40% {
+    transform: scale(1);
+    opacity: 1;
+  }
+}
+
+// Responsive adjustments
+@media (max-width: 768px) {
+  .chatbot-enhanced-container {
+    bottom: 15px;
+    right: 15px;
+
+    .chatbot-toggle {
+      width: 55px;
+      height: 55px;
+      font-size: 22px;
+    }
+
+    .chatbot-window {
+      bottom: 75px;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .chatbot-enhanced-container {
+    bottom: 10px;
+    right: 10px;
+
+    .chatbot-toggle {
+      width: 50px;
+      height: 50px;
+      font-size: 20px;
+    }
+
+    .chatbot-window {
+      bottom: 70px;
+      right: -5px;
+
+      .chatbot-messages {
+        .message {
+          .message-content {
+            max-width: 85%;
+
+            .rich-content-wrapper {
+              .rich-content {
+                &.cards {
+                  .card {
+                    padding: 12px;
+                  }
+                }
+
+                &.schedule {
+                  padding: 12px;
+                }
+
+                &.equipment {
+                  .equipment-category {
+                    padding: 10px;
+                  }
+                }
+
+                &.trainers {
+                  .trainer-card {
+                    padding: 12px;
+                  }
+                }
+              }
+            }
+
+            .quick-replies {
+              .quick-reply-btn {
+                padding: 6px 10px;
+                font-size: 11px;
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Dark mode support
+@media (prefers-color-scheme: dark) {
+  .chatbot-enhanced-container {
+    .chatbot-window {
+      background: #1a1a1a;
+      color: #ffffff;
+
+      .chatbot-messages {
+        background: #2d2d2d;
+
+        .message.bot .message-content {
+          background: #3a3a3a;
+          color: #ffffff;
+          border-color: #4a4a4a;
+        }
+
+        .rich-content-wrapper {
+          .rich-content {
+            &.cards {
+              .card {
+                background: #3a3a3a;
+                border-color: #4a4a4a;
+                color: #ffffff;
+
+                .features li {
+                  color: #cccccc;
+                }
+              }
+            }
+
+            &.schedule {
+              background: #3a3a3a;
+              border-color: #4a4a4a;
+              color: #ffffff;
+            }
+
+            &.equipment {
+              .equipment-category {
+                background: #3a3a3a;
+                border-color: #4a4a4a;
+                color: #ffffff;
+
+                .equipment-item {
+                  background: #2d2d2d;
+                  border-color: #4a4a4a;
+                  color: #cccccc;
+                }
+              }
+            }
+
+            &.trainers {
+              .trainer-card {
+                background: #3a3a3a;
+                border-color: #4a4a4a;
+                color: #ffffff;
+              }
+            }
+          }
+        }
+
+        .quick-replies {
+          .quick-reply-btn {
+            background: #3a3a3a;
+            border-color: #4a4a4a;
+            color: #cccccc;
+
+            &:hover {
+              background: #ff4444;
+              color: white;
+            }
+          }
+        }
+      }
+
+      .chatbot-input {
+        background: #1a1a1a;
+        border-top-color: #4a4a4a;
+
+        .input-container {
+          .message-input {
+            background: #2d2d2d;
+            border-color: #4a4a4a;
+            color: #ffffff;
+
+            &::placeholder {
+              color: #888888;
+            }
+          }
+        }
+      }
+    }
+  }
+}

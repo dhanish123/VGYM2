@@ -1,0 +1,443 @@
+.Omain {
+  position: relative;
+  width: 100vw;
+  left: 50%;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: 80px 20px;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+}
+
+.offer-container {
+  max-width: 1400px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.offer-header {
+  margin-bottom: 60px;
+
+  .offer-title {
+    font-size: clamp(36px, 6vw, 56px);
+    font-weight: 700;
+    margin: 0 0 20px 0;
+    line-height: 1.2;
+
+    .title-light {
+      color: white;
+      font-weight: 400;
+    }
+
+    .title-accent {
+      color: #dc3545;
+      font-weight: 700;
+    }
+  }
+
+  .offer-subtitle {
+    color: #e0e0e0;
+    font-size: 20px;
+    font-weight: 400;
+    margin: 0;
+    line-height: 1.5;
+  }
+}
+
+.offers-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+  gap: 30px;
+  margin-bottom: 60px;
+}
+
+.offer-card {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+  padding: 40px 30px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
+  position: relative;
+  transition: all 0.3s ease;
+  backdrop-filter: blur(10px);
+
+  &:hover {
+    transform: translateY(-10px);
+    border-color: #dc3545;
+    box-shadow: 0 20px 40px rgba(220, 53, 69, 0.2);
+  }
+
+  &.premium {
+    border-color: #dc3545;
+    background: linear-gradient(135deg, rgba(220, 53, 69, 0.1), rgba(220, 53, 69, 0.05));
+  }
+
+  &.starter {
+    border-color: #dc3545;
+    background: linear-gradient(135deg, rgba(220, 53, 69, 0.1), rgba(220, 53, 69, 0.05));
+  }
+
+  &.family {
+    border-color: #28a745;
+    background: linear-gradient(135deg, rgba(40, 167, 69, 0.1), rgba(40, 167, 69, 0.05));
+  }
+}
+
+.offer-badge {
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #dc3545;
+  color: white;
+  padding: 8px 20px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.offer-icon {
+  font-size: 48px;
+  margin-bottom: 20px;
+  display: block;
+}
+
+.offer-name {
+  color: white;
+  font-size: 24px;
+  font-weight: 600;
+  margin: 0 0 20px 0;
+}
+
+.offer-price {
+  margin-bottom: 30px;
+
+  .original-price {
+    color: #999;
+    font-size: 18px;
+    text-decoration: line-through;
+    margin-right: 10px;
+  }
+
+  .current-price {
+    color: #dc3545;
+    font-size: 32px;
+    font-weight: 700;
+    margin-right: 15px;
+  }
+
+  .discount {
+    background: #dc3545;
+    color: white;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+  }
+}
+
+.offer-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto 25px auto; 
+  text-align: left;
+  width: max-content; 
+
+  li {
+    color: #e0e0e0;
+    font-size: 14px;
+    margin-bottom: 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    justify-content: flex-start;
+  }
+}
+
+.offer-validity {
+  color: #999;
+  font-size: 12px;
+  font-style: italic;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  padding-top: 15px;
+}
+
+.additional-benefits {
+  margin-bottom: 60px;
+
+  h3 {
+    color: white;
+    font-size: 28px;
+    font-weight: 600;
+    margin: 0 0 30px 0;
+  }
+}
+
+.benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 20px;
+}
+
+.benefit-item {
+  background: rgba(255, 255, 255, 0.05);
+  border-radius: 15px;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-5px);
+    border-color: #dc3545;
+  }
+
+  .benefit-icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+    display: block;
+  }
+
+  span {
+    color: #e0e0e0;
+    font-size: 16px;
+    font-weight: 500;
+  }
+}
+
+.cta-section {
+  background: linear-gradient(135deg, rgb(224 45 27 / 54%), rgba(220, 53, 69, 0.05));
+  border-radius: 20px;
+  padding: 50px;
+  margin-top: 40px;
+
+  h3 {
+    color: white;
+    font-size: 32px;
+    font-weight: 700;
+    margin: 0 0 15px 0;
+  }
+
+  p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 18px;
+    margin: 0 0 30px 0;
+  }
+}
+
+.cta-buttons {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+}
+
+.countdown {
+  .countdown-text {
+    color: white;
+    font-size: 16px;
+    font-weight: 500;
+    margin-bottom: 20px;
+    display: block;
+  }
+}
+
+.countdown-timer {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.timer-item {
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  padding: 15px 20px;
+  min-width: 80px;
+
+  .timer-number {
+    color: white;
+    font-size: 24px;
+    font-weight: 700;
+    display: block;
+  }
+
+  .timer-label {
+    color: rgba(255, 255, 255, 0.8);
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+}
+
+.btn3-outer.primary .btn3 {
+  background: white;
+  color: #dc3545;
+  border: none;
+  padding: 15px 30px;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+
+  &:hover {
+    background: #f8f9fa;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+  }
+}
+
+.btn3-outer.secondary .btn3 {
+  background: transparent;
+  color: white;
+  border: 2px solid white;
+  padding: 15px 30px;
+  border-radius: 25px;
+  font-weight: 600;
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+
+  &:hover {
+    background: white;
+    color: #dc3545;
+    transform: translateY(-2px);
+  }
+}
+
+@media (max-width: 1200px) {
+  .Omain {
+    padding: 60px 20px;
+  }
+
+  .offers-grid {
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 25px;
+  }
+}
+
+@media (max-width: 768px) {
+  .Omain {
+    padding: 40px 16px;
+    min-height: auto;
+  }
+
+  .offer-header {
+    margin-bottom: 40px;
+
+    .offer-title {
+      font-size: 32px;
+    }
+
+    .offer-subtitle {
+      font-size: 16px;
+    }
+  }
+
+  .offers-grid {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .offer-card {
+    padding: 30px 20px;
+  }
+
+  .offer-name {
+    font-size: 20px;
+  }
+
+  .offer-price .current-price {
+    font-size: 28px;
+  }
+
+  .benefits-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+  }
+
+  .cta-section {
+    padding: 30px 20px;
+
+    h3 {
+      font-size: 24px;
+    }
+
+    p {
+      font-size: 16px;
+    }
+  }
+
+  .cta-buttons {
+    flex-direction: column;
+    align-items: center;
+
+    .btn3-outer {
+      width: 100%;
+      max-width: 250px;
+    }
+  }
+
+  .countdown-timer {
+    gap: 15px;
+  }
+
+  .timer-item {
+    padding: 12px 15px;
+    min-width: 70px;
+
+    .timer-number {
+      font-size: 20px;
+    }
+
+    .timer-label {
+      font-size: 10px;
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .Omain {
+    padding: 30px 12px;
+  }
+
+  .offer-header .offer-title {
+    font-size: 28px;
+  }
+
+  .offer-card {
+    padding: 25px 15px;
+  }
+
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .countdown-timer {
+    gap: 10px;
+  }
+
+  .timer-item {
+    padding: 10px 12px;
+    min-width: 60px;
+
+    .timer-number {
+      font-size: 18px;
+    }
+
+    .timer-label {
+      font-size: 9px;
+    }
+  }
+}
