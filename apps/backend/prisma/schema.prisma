@@ -3,20 +3,20 @@ generator client {
 }
 
 datasource db {
-  provider = "sqlserver"
+  provider = "postgresql"
   url      = env("DATABASE_URL")
 }
 
 model User {
   id             String   @id @default(uuid())
-  firstName      String   @db.NVarChar(100)
-  lastName       String   @db.NVarChar(100)
-  email          String   @unique @db.NVarChar(255)
-  passwordHash   String   @db.NVarChar(255)
-  phone          String?  @db.NVarChar(30)
-  role           String   @default("USER") @db.VarChar(20) // USER | ADMIN
+  firstName      String   @db.VarChar(100)
+  lastName       String   @db.VarChar(100)
+  email          String   @unique @db.VarChar(255)
+  passwordHash   String   @db.VarChar(255)
+  phone          String?  @db.VarChar(30)
+  role           String   @default("USER") @db.VarChar(20)
   membershipType String?  @default("basic") @db.VarChar(30)
-  avatarUrl      String?  @db.NVarChar(500)
+  avatarUrl      String?  @db.VarChar(500)
   isActive       Boolean  @default(true)
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
@@ -32,8 +32,8 @@ model User {
 model RefreshToken {
   id         String    @id @default(uuid())
   userId     String
-  tokenHash  String    @unique @db.NVarChar(255)
-  deviceInfo String?   @db.NVarChar(255)
+  tokenHash  String    @unique @db.VarChar(255)
+  deviceInfo String?   @db.VarChar(255)
   expiresAt  DateTime
   revokedAt  DateTime?
   createdAt  DateTime  @default(now())
@@ -44,7 +44,7 @@ model RefreshToken {
 model PasswordResetToken {
   id        String    @id @default(uuid())
   userId    String
-  tokenHash String    @unique @db.NVarChar(255)
+  tokenHash String    @unique @db.VarChar(255)
   expiresAt DateTime
   usedAt    DateTime?
   createdAt DateTime  @default(now())
@@ -54,15 +54,15 @@ model PasswordResetToken {
 
 model GymService {
   id           String   @id @default(uuid())
-  title        String   @db.NVarChar(200)
-  slug         String   @unique @db.NVarChar(220)
-  description  String   @db.NVarChar(Max)
-  category     String   @db.NVarChar(100)
+  title        String   @db.VarChar(200)
+  slug         String   @unique @db.VarChar(220)
+  description  String   @db.Text
+  category     String   @db.VarChar(100)
   price        Decimal  @db.Decimal(10, 2)
-  imageUrl     String?  @db.NVarChar(500)
+  imageUrl     String?  @db.VarChar(500)
   stock        Int      @default(10)
-  featuresJson String?  @db.NVarChar(Max)
-  salesJson    String?  @db.NVarChar(Max)
+  featuresJson String?  @db.Text
+  salesJson    String?  @db.Text
   isActive     Boolean  @default(true)
   createdAt    DateTime @default(now())
   updatedAt    DateTime @updatedAt
@@ -73,14 +73,14 @@ model GymService {
 
 model Trainer {
   id               String   @id @default(uuid())
-  name             String   @db.NVarChar(150)
-  specialty        String   @db.NVarChar(150)
+  name             String   @db.VarChar(150)
+  specialty        String   @db.VarChar(150)
   experienceYears  Int      @default(1)
   hourlyRate       Decimal  @db.Decimal(10, 2)
   rating           Decimal  @default(5.0) @db.Decimal(3, 2)
-  availabilityJson String?  @db.NVarChar(Max)
-  imageUrl         String?  @db.NVarChar(500)
-  audioUrl         String?  @db.NVarChar(500)
+  availabilityJson String?  @db.Text
+  imageUrl         String?  @db.VarChar(500)
+  audioUrl         String?  @db.VarChar(500)
   isActive         Boolean  @default(true)
   createdAt        DateTime @default(now())
   updatedAt        DateTime @updatedAt
@@ -92,11 +92,11 @@ model Booking {
   id          String   @id @default(uuid())
   userId      String
   trainerId   String
-  sessionType String   @db.NVarChar(100)
+  sessionType String   @db.VarChar(100)
   startTime   DateTime
   endTime     DateTime
   status      String   @default("PENDING") @db.VarChar(20)
-  notes       String?  @db.NVarChar(1000)
+  notes       String?  @db.VarChar(1000)
   createdAt   DateTime @default(now())
   updatedAt   DateTime @updatedAt
 
@@ -110,7 +110,7 @@ model Order {
   userId              String
   totalAmount         Decimal  @db.Decimal(10, 2)
   status              String   @default("PENDING") @db.VarChar(20)
-  shippingAddressJson String   @db.NVarChar(Max)
+  shippingAddressJson String   @db.Text
   createdAt           DateTime @default(now())
   updatedAt           DateTime @updatedAt
 
@@ -139,7 +139,7 @@ model Payment {
   amount            Decimal  @db.Decimal(10, 2)
   currency          String   @default("INR") @db.VarChar(10)
   status            String   @default("CREATED") @db.VarChar(20)
-  rawPayloadJson    String?  @db.NVarChar(Max)
+  rawPayloadJson    String?  @db.Text
   createdAt         DateTime @default(now())
   updatedAt         DateTime @updatedAt
 
@@ -151,7 +151,7 @@ model Review {
   userId    String
   serviceId String
   rating    Int
-  comment   String   @db.NVarChar(2000)
+  comment   String   @db.VarChar(2000)
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
@@ -162,9 +162,9 @@ model Review {
 model UploadedFile {
   id           String   @id @default(uuid())
   userId       String
-  originalName String   @db.NVarChar(255)
-  s3Key        String   @unique @db.NVarChar(500)
-  s3Url        String   @db.NVarChar(1000)
+  originalName String   @db.VarChar(255)
+  s3Key        String   @unique @db.VarChar(500)
+  s3Url        String   @db.VarChar(1000)
   mimeType     String   @db.VarChar(100)
   sizeBytes    Int
   purpose      String   @db.VarChar(50)
