@@ -1,3 +1,6 @@
+/// <reference types="express" />
+/// <reference types="multer" />
+
 import crypto from 'crypto';
 import path from 'path';
 import { prisma } from '../../config/prisma';

@@ -11,8 +11,7 @@
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
     "esModuleInterop": true,
-    "moduleResolution": "node",
-    "types": ["node", "express", "multer"]
+    "moduleResolution": "node"
   },
   "include": ["src/**/*"]
 }
