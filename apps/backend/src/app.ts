@@ -29,8 +29,13 @@ export async function createApp() {
   );
   app.use(
     cors({
-      origin: env.corsOrigins,
+      origin: (origin, callback) => {
+        // Allow any origin for now to debug
+        callback(null, true);
+      },
       credentials: true,
+      methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+      allowedHeaders: ['Content-Type', 'Authorization'],
     })
   );
   app.use(express.json({ limit: '2mb' }));
