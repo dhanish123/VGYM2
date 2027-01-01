@@ -11,17 +11,24 @@
     },
     "preview": {
       "distribution": "internal",
-      "node": "18.0.0"
+      "node": "18.0.0",
+      "android": {
+        "buildType": "apk"
+      }
     },
     "production": {
       "autoIncrement": true,
-      "node": "18.0.0"
+      "node": "18.0.0",
+      "android": {
+        "buildType": "apk"
+      }
     }
   },
   "submit": {
     "production": {}
   }
 }
+
 
 
 
