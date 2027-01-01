@@ -8,7 +8,7 @@ import {
   OrderStatus,
   TrainerDTO,
   UserDTO,
-} from '@vgym/shared';
+} from '../types';
 
 function resolveApiBaseUrl(): string {
   if (process.env.EXPO_PUBLIC_API_URL) {

@@ -7,32 +7,21 @@
     "development": {
       "developmentClient": true,
       "distribution": "internal",
-      "node": "18.0.0",
-      "env": {
-        "NODE_ENV": "development"
-      },
-      "prebuildCommand": "npm ci && npm run build:shared"
+      "node": "18.0.0"
     },
     "preview": {
       "distribution": "internal",
-      "node": "18.0.0",
-      "env": {
-        "NODE_ENV": "production"
-      },
-      "prebuildCommand": "npm ci && npm run build:shared"
+      "node": "18.0.0"
     },
     "production": {
       "autoIncrement": true,
-      "node": "18.0.0",
-      "env": {
-        "NODE_ENV": "production"
-      },
-      "prebuildCommand": "npm ci && npm run build:shared"
+      "node": "18.0.0"
     }
   },
   "submit": {
     "production": {}
   }
 }
+
 
 
