@@ -1,0 +1,38 @@
+{
+  "cli": {
+    "version": ">= 28.5.0",
+    "appVersionSource": "remote"
+  },
+  "build": {
+    "development": {
+      "developmentClient": true,
+      "distribution": "internal",
+      "node": "18.0.0",
+      "env": {
+        "NODE_ENV": "development"
+      },
+      "prebuildCommand": "npm ci && npm run build:shared"
+    },
+    "preview": {
+      "distribution": "internal",
+      "node": "18.0.0",
+      "env": {
+        "NODE_ENV": "production"
+      },
+      "prebuildCommand": "npm ci && npm run build:shared"
+    },
+    "production": {
+      "autoIncrement": true,
+      "node": "18.0.0",
+      "env": {
+        "NODE_ENV": "production"
+      },
+      "prebuildCommand": "npm ci && npm run build:shared"
+    }
+  },
+  "submit": {
+    "production": {}
+  }
+}
+
+

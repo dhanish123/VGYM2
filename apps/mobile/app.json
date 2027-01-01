@@ -12,10 +12,21 @@
       "bundleIdentifier": "com.vgym.mobile"
     },
     "android": {
-      "package": "com.vgym.mobile"
+      "package": "com.vgym.mobile",
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+      ]
     },
     "plugins": [
       "expo-audio"
-    ]
+    ],
+    "extra": {
+      "eas": {
+        "projectId": "76632471-00ec-42b4-a0d4-af17f0856c13"
+      }
+    }
   }
 }
