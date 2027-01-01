@@ -1,0 +1,12 @@
+{
+  "expo": {
+    "extra": {
+      "eas": {
+        "projectId": "b1c43b61-bd75-4e1f-8927-efef20b11ed0"
+      }
+    },
+    "android": {
+      "package": "com.dm65.vgymplatform"
+    }
+  }
+}

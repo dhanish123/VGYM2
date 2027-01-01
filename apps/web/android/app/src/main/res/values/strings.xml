@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">vgym</string>
+    <string name="title_activity_main">vgym</string>
+    <string name="package_name">com.vgym.app</string>
+    <string name="custom_url_scheme">com.vgym.app</string>
+</resources>
