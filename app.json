@@ -1,12 +1,29 @@
 {
   "expo": {
-    "extra": {
-      "eas": {
-        "projectId": "b1c43b61-bd75-4e1f-8927-efef20b11ed0"
-      }
+    "name": "VGym",
+    "slug": "vgym-mobile",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "platforms": [
+      "ios",
+      "android"
+    ],
+    "ios": {
+      "bundleIdentifier": "com.vgym.mobile"
     },
     "android": {
-      "package": "com.dm65.vgymplatform"
+      "package": "com.vgym.mobile",
+      "permissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.MODIFY_AUDIO_SETTINGS",
+        "android.permission.FOREGROUND_SERVICE",
+        "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK"
+      ]
+    },
+    "extra": {
+      "eas": {
+        "projectId": "76632471-00ec-42b4-a0d4-af17f0856c13"
+      }
     }
   }
 }
