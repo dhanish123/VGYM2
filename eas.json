@@ -20,7 +20,7 @@
       "autoIncrement": true,
       "node": "18.0.0",
       "android": {
-        "buildType": "apk"
+        "buildType": "app-bundle"
       }
     }
   },
@@ -28,6 +28,7 @@
     "production": {}
   }
 }
+
 
 
 
