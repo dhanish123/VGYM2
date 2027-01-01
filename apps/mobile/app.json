@@ -27,6 +27,19 @@
       "eas": {
         "projectId": "76632471-00ec-42b4-a0d4-af17f0856c13"
       }
+    },
+    "env": {
+      "preview": {
+        "extra": {
+          "apiUrl": "https://vgym-backend.onrender.com/api/v1"
+        }
+      },
+      "production": {
+        "extra": {
+          "apiUrl": "https://vgym-backend.onrender.com/api/v1"
+        }
+      }
     }
   }
 }
+

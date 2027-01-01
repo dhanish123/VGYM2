@@ -1,6 +1,7 @@
 import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { NativeModules } from 'react-native';
+import Constants from 'expo-constants';
 import {
   AuthResponseDTO,
   BookingStatus,
@@ -11,18 +12,17 @@ import {
 } from '../types';
 
 function resolveApiBaseUrl(): string {
+  // First try app.json config
+  if (Constants?.expoConfig?.extra?.apiUrl) {
+    return Constants.expoConfig.extra.apiUrl;
+  }
+  
+  // Then try environment variable
   if (process.env.EXPO_PUBLIC_API_URL) {
     return process.env.EXPO_PUBLIC_API_URL;
   }
-  const scriptURL: string | undefined =
-    NativeModules?.SourceCode?.getConstants?.()?.scriptURL ||
-    NativeModules?.SourceCode?.scriptURL;
-  if (scriptURL) {
-    const match = scriptURL.match(/^https?:\/\/([^/:]+)/);
-    if (match && match[1] && match[1] !== 'localhost' && match[1] !== '127.0.0.1') {
-      return `http://${match[1]}:5000/api/v1`;
-    }
-  }
+  
+  // Fallback for emulator
   return 'http://10.0.2.2:5000/api/v1';
 }
 
