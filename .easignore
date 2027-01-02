@@ -1,0 +1,13 @@
+# Exclude unnecessary directories from EAS builds
+node_modules/
+.git/
+.github/
+dist/
+build/
+.env.example
+*.log
+.DS_Store
+apps/web/
+apps/backend/
+apps/desktop/
+packages/shared/dist/
